@@ -27,6 +27,18 @@ input:focus-visible,textarea:focus-visible,a:focus-visible,button:focus-visible{
 <body>
 
 <style>
+.samling{position:fixed;inset:0 0 auto 0;z-index:50;background:#ffd84d;color:#1d1214;padding:14px max(5vw,16px);padding-top:max(14px,env(safe-area-inset-top,0px));box-shadow:0 6px 24px rgba(0,0,0,.35);animation:blink 1.2s steps(1,end) infinite}
+.samling .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}
+.samling strong{font:700 clamp(26px,7vw,36px)/1.05 "Cormorant Garamond",Georgia,serif}
+.samling span{flex:1 1 14em;font-size:18px;font-weight:600}
+.samling button{min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid currentColor;background:transparent;color:inherit;font:600 15px Inter,system-ui,sans-serif;cursor:pointer}
+@keyframes blink{50%{background:#6b1d26;color:#f6ece9}}
+</style>
+<div id="samling" class="samling" role="alert" hidden>
+ <div class="wrap"><strong>Dags att samlas!</strong><span id="samling-txt"></span><button type="button" id="samling-ok">OK, jag är på väg</button></div>
+</div>
+
+<style>
 header{background:var(--wall);color:var(--wink)}
 header .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
 header h1{font-size:clamp(38px,6vw,60px)}
@@ -37,6 +49,8 @@ header p{max-width:34em;margin:14px 0 0;font-size:17px;opacity:.92}
 .prog{display:inline-flex;align-items:center;gap:10px;margin-top:16px;padding:10px 16px;border:1px solid rgba(246,236,233,.35);border-radius:999px;font-weight:600}
 .prog i{display:block;width:120px;height:6px;border-radius:3px;background:rgba(246,236,233,.25);overflow:hidden}
 .prog i b{display:block;height:100%;width:0;background:#9cc7e6}
+header p.tips{font-size:15px;margin-top:10px;opacity:.85}
+header p.samla{font-size:15px;font-weight:600;margin-top:10px}
 .art svg{width:100%;height:auto;display:block;filter:drop-shadow(0 18px 24px rgba(0,0,0,.35))}
 @media(max-width:760px){header .wrap{grid-template-columns:1fr}.art{order:-1;max-width:520px}}
 </style>
@@ -45,6 +59,8 @@ header p{max-width:34em;margin:14px 0 0;font-size:17px;opacity:.92}
   <div>
    <h1>Romantiken på Nationalmuseum</h1>
    <p>Åtta stationer genom romantikens tankevärld, inför Chopin, Liszt och Wagner. Gå i vilken ordning du vill, lyssna, och svara kort på de frågor du hinner. Du behöver inte hinna alla stationer.</p>
+   <p class="tips">Tryck på <b>⏱ Starta</b> i menyraden när du ställer dig framför ett verk. Efter en minut säger telefonen till. Sedan får du gärna stanna och titta vidare.</p>
+   <p class="samla" id="samla-info" hidden></p>
    <div class="who"><label for="namn">Namn eller grupp</label><input id="namn" autocomplete="name" placeholder="Till exempel Alva och Sam"></div>
    <div class="prog" aria-live="polite"><span><span id="n">0</span> av 8 stationer klara</span><i><b id="bar"></b></i></div>
   </div>
@@ -87,12 +103,19 @@ header p{max-width:34em;margin:14px 0 0;font-size:17px;opacity:.92}
 
 <style>
 nav.route{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-nav.route .scroll{display:flex;gap:8px;padding:10px max(5vw,16px);max-width:1240px;margin-inline:auto}
+nav.route .rad{display:flex;align-items:center;max-width:1240px;margin-inline:auto;padding-left:max(5vw,16px)}
+nav.route .scroll{flex:1;display:flex;gap:8px;padding:10px max(5vw,16px) 10px 8px}
+#timer{flex:none;min-height:44px;padding:6px 14px;border:0;border-radius:999px;font:600 15px Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--wink);background:linear-gradient(90deg,rgba(246,236,233,.3) var(--p,0%),transparent 0),var(--wall);cursor:pointer}
+#timer.klar{background:var(--acc);color:var(--bg)}
+nav.route .tmsg{margin:0;padding:8px max(5vw,16px);background:var(--acc);color:var(--bg);font-weight:600;font-size:15px;text-align:center}
+nav.route .tmsg[hidden]{display:none}
 nav.route a{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:14px;background:var(--card)}
 nav.route a b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--wall);color:var(--wink);font-size:13px}
 nav.route a.ok b{background:var(--acc);color:var(--bg)}
 </style>
 <nav class="route" aria-label="Stationer">
+ <div class="rad">
+ <button type="button" id="timer">⏱ Starta</button>
  <div class="scroll">
   <a href="#karta"><b>⌖</b>Karta</a>
   <a href="#s1" data-s="s1"><b>1</b>Det sublima</a>
@@ -105,6 +128,8 @@ nav.route a.ok b{background:var(--acc);color:var(--bg)}
   <a href="#s8" data-s="s8"><b>8</b>Den nya tiden</a>
   <a href="#svar"><b>✎</b>Lämna in</a>
  </div>
+ </div>
+ <p class="tmsg" id="tmsg" aria-live="polite" hidden></p>
 </nav>
 
 <style>
@@ -635,6 +660,69 @@ footer{padding:24px max(5vw,16px) 40px;color:var(--mute);font-size:14px;max-widt
   for(const t of tas)t.value='';st.a={};done.clear();st.done=[];save();paint();count();manual.style.display='none';status.textContent='Svaren är rensade.';
  });
  paint();count();
+}
+</script>
+<script>
+{
+ // Inställningar: hur länge timern räknar till, och tid och plats för återsamlingen.
+ const MAL_SEK=60;
+ const SAMLING={fran:new Date(2026,11,17,14,55),till:new Date(2026,11,17,15,30),dag:'torsdag 17 december',tid:'15.00',plats:'trapphallen'};
+ // Lägg till ?test i adressen för att prova: timern säger till efter 5 s och larmet kommer efter 8 s.
+ const TEST=new URLSearchParams(location.search).has('test');
+ const MAL=TEST?5:MAL_SEK;
+ if(TEST){SAMLING.fran=new Date(Date.now()+8000);SAMLING.till=new Date(Date.now()+300000)}
+ const TK='nm-romantik-timer',SK='nm-romantik-samling';
+ const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+ const put=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+ const vib=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+ // Ljud låses upp vid första tryck på sidan (krav i mobilwebbläsare).
+ let ac=null;
+ const unlock=()=>{if(ac)return;try{ac=new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();g.gain.value=0;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.05)}catch(e){ac=null}};
+ addEventListener('pointerdown',unlock,true);addEventListener('keydown',unlock,true);
+ const pling=(toner,vol)=>{if(!ac)return;try{ac.resume();const t=ac.currentTime;toner.forEach((hz,i)=>{const o=ac.createOscillator(),g=ac.createGain(),s=t+i*.22;o.type='sine';o.frequency.value=hz;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(vol,s+.02);g.gain.exponentialRampToValueAtTime(.0001,s+.9);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+1)})}catch(e){}};
+ // Håller skärmen tänd medan timern går, där webbläsaren tillåter det.
+ let wl=null;
+ const vaken=async on=>{try{if(on&&!wl&&navigator.wakeLock){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}else if(!on&&wl){const w=wl;wl=null;await w.release()}}catch(e){}};
+
+ // Timer
+ const btn=document.getElementById('timer'),msg=document.getElementById('tmsg');
+ const malTxt=MAL%60?MAL+' sekunder':(MAL===60?'En minut':MAL/60+' minuter');
+ let tm=get(TK);
+ if(!tm||!(Date.now()-tm.t0<36e5)){tm=null;put(TK,null)}
+ let msgT;
+ const visa=(txt,ms)=>{clearTimeout(msgT);msg.textContent=txt;msg.hidden=false;msgT=setTimeout(()=>{msg.hidden=true;msg.textContent=''},ms)};
+ const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+ const langt=s=>(s>=60?Math.floor(s/60)+' min ':'')+(s%60)+' s';
+ const ritaT=()=>{
+  if(!tm){btn.textContent='⏱ Starta';btn.classList.remove('klar');btn.style.setProperty('--p','0%');btn.setAttribute('aria-label','Starta timern när du ställer dig framför ett verk');return}
+  const s=Math.max(0,Math.floor((Date.now()-tm.t0)/1000));
+  if(s>=MAL&&!tm.sagt){tm.sagt=true;put(TK,tm);vib([200,120,200]);pling([659,880],.07);visa(malTxt+'! Nu har du kommit in i verket. Titta gärna vidare så länge du vill.',9000)}
+  btn.textContent=(s>=MAL?'✓ ':'⏱ ')+mmss(s);
+  btn.classList.toggle('klar',s>=MAL);
+  btn.style.setProperty('--p',Math.min(100,s/MAL*100)+'%');
+  btn.setAttribute('aria-label','Stoppa timern');
+ };
+ btn.addEventListener('click',()=>{
+  if(tm){const s=Math.floor((Date.now()-tm.t0)/1000);tm=null;put(TK,null);vaken(false);ritaT();if(s>=MAL)visa('Du betraktade verket i '+langt(s)+'.',5000);else{clearTimeout(msgT);msg.hidden=true}}
+  else{tm={t0:Date.now(),sagt:false};put(TK,tm);vaken(true);ritaT()}
+ });
+
+ // Återsamling
+ const info=document.getElementById('samla-info'),ban=document.getElementById('samling');
+ info.textContent='Återsamling '+SAMLING.dag+' kl. '+SAMLING.tid+' i '+SAMLING.plats+'.';info.hidden=false;
+ document.getElementById('samling-txt').textContent='Vi återsamlas i '+SAMLING.plats+' kl. '+SAMLING.tid+'.';
+ let larmat=false;
+ document.getElementById('samling-ok').addEventListener('click',()=>{ban.hidden=true;if(!TEST)put(SK,SAMLING.fran.getTime())});
+ const kollaS=()=>{
+  const n=Date.now(),inom=n>=SAMLING.fran.getTime()&&n<SAMLING.till.getTime();
+  if(inom&&!larmat&&get(SK)!==SAMLING.fran.getTime()){larmat=true;ban.hidden=false;vib([400,200,400,200,400]);pling([523,659,784],.1)}
+  if(!inom&&n>=SAMLING.till.getTime())ban.hidden=true;
+ };
+
+ const tick=()=>{if(tm)ritaT();kollaS()};
+ ritaT();if(tm)vaken(true);
+ tick();setInterval(tick,1000);
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){tick();if(tm)vaken(true)}});
 }
 </script>
 </body>

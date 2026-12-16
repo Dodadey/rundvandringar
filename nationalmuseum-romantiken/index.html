@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Romantiken på Nationalmuseum</title>
+<meta name="description" content="Rundvandring på Nationalmuseum om romantikens tankevärld: åtta stationer med konstverk, musik och frågor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f7,#140b0d);--ink:light-dark(#1d1214,#f2e8e5);--mute:light-dark(#6a5a5c,#b9a8a6);--wall:light-dark(#6b1d26,#3c0f15);--num:light-dark(#6b1d26,#c2525e);--wink:#f6ece9;--acc:light-dark(#245f8c,#9cc7e6);--line:light-dark(#e6dcda,#3a2a2c);--card:light-dark(#ffffff,#1d1214)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.05;margin:0}
+a{color:var(--acc)}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.scroll{overflow-x:auto}
+input,textarea{font:16px/1.45 Inter,system-ui,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
+input:focus-visible,textarea:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--wall);color:var(--wink)}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+header h1{font-size:clamp(38px,6vw,60px)}
+header p{max-width:34em;margin:14px 0 0;font-size:17px;opacity:.92}
+.who{margin-top:20px;max-width:340px}
+.who label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.who input{background:rgba(255,255,255,.95);color:#1d1214;border:0}
+.prog{display:inline-flex;align-items:center;gap:10px;margin-top:16px;padding:10px 16px;border:1px solid rgba(246,236,233,.35);border-radius:999px;font-weight:600}
+.prog i{display:block;width:120px;height:6px;border-radius:3px;background:rgba(246,236,233,.25);overflow:hidden}
+.prog i b{display:block;height:100%;width:0;background:#9cc7e6}
+.art svg{width:100%;height:auto;display:block;filter:drop-shadow(0 18px 24px rgba(0,0,0,.35))}
+@media(max-width:760px){header .wrap{grid-template-columns:1fr}.art{order:-1;max-width:520px}}
+</style>
+<header class="band">
+ <div class="wrap">
+  <div>
+   <h1>Romantiken på Nationalmuseum</h1>
+   <p>Åtta stationer genom romantikens tankevärld, inför Chopin, Liszt och Wagner. Gå i vilken ordning du vill, lyssna, och svara kort på de frågor du hinner. Du behöver inte hinna alla stationer.</p>
+   <div class="who"><label for="namn">Namn eller grupp</label><input id="namn" autocomplete="name" placeholder="Till exempel Alva och Sam"></div>
+   <div class="prog" aria-live="polite"><span><span id="n">0</span> av 8 stationer klara</span><i><b id="bar"></b></i></div>
+  </div>
+  <div class="art">
+   <svg viewBox="0 0 440 330" role="img" aria-label="Inramad målning av ett månbelyst vattenfall mellan klippor, med en liten människa på en sten">
+    <defs>
+     <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9c977"/><stop offset=".5" stop-color="#a77a2c"/><stop offset="1" stop-color="#e3bd62"/></linearGradient>
+     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16223d"/><stop offset="1" stop-color="#4b6a92"/></linearGradient>
+     <linearGradient id="fall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfeaf5"/><stop offset="1" stop-color="#9fb9d4"/></linearGradient>
+     <radialGradient id="glow"><stop offset="0" stop-color="#f4f1e2" stop-opacity=".55"/><stop offset="1" stop-color="#f4f1e2" stop-opacity="0"/></radialGradient>
+     <clipPath id="pic"><rect x="26" y="26" width="388" height="278"/></clipPath>
+    </defs>
+    <rect x="4" y="4" width="432" height="322" fill="url(#gold)"/>
+    <rect x="18" y="18" width="404" height="294" fill="#5a3f17"/>
+    <g clip-path="url(#pic)">
+     <rect x="26" y="26" width="388" height="278" fill="url(#sky)"/>
+     <circle cx="320" cy="82" r="70" fill="url(#glow)"/>
+     <circle cx="320" cy="82" r="17" fill="#f4f1e2"/>
+     <path d="M26 190 L90 120 L140 160 L200 96 L262 150 L320 112 L414 176 V304 H26Z" fill="#6a82a6"/>
+     <path d="M26 214 L80 168 L130 196 L178 150 L226 190 L280 160 L340 196 L414 170 V304 H26Z" fill="#3b5276"/>
+     <path d="M26 120 L70 96 L118 134 L170 128 L196 158 L190 304 H26Z" fill="#1b2539"/>
+     <path d="M190 158 L196 158 L190 304 H182Z" fill="#45608a" opacity=".6"/>
+     <path d="M414 110 L372 104 L320 140 L268 150 L248 172 L254 304 H414Z" fill="#162033"/>
+     <path d="M248 172 L268 150 L272 154 L254 304 H250Z" fill="#4d6a95" opacity=".55"/>
+     <path d="M196 158 C206 150 238 150 248 172 L254 304 H190Z" fill="url(#fall)"/>
+     <path d="M206 160 C204 210 210 260 204 304M222 156 C222 220 226 262 222 304M238 162 C240 214 236 260 242 304" stroke="#ffffff" stroke-width="3" fill="none" opacity=".7"/>
+     <ellipse cx="222" cy="300" rx="92" ry="26" fill="#eef4fa" opacity=".45"/>
+     <ellipse cx="200" cy="292" rx="60" ry="14" fill="#ffffff" opacity=".35"/>
+     <path d="M40 304 C60 262 112 256 150 270 C164 278 170 292 168 304Z" fill="#0f1625"/>
+     <path d="M60 280 C84 264 118 262 146 272" stroke="#5d7aa6" stroke-width="2" fill="none" opacity=".6"/>
+     <circle cx="104" cy="243" r="4.2" fill="#0b0f19"/>
+     <path d="M99 266 C99 255 101 248 104 248 C108 248 110 255 110 266Z" fill="#0b0f19"/>
+     <path d="M108 250 L112 236" stroke="#0b0f19" stroke-width="1.6"/>
+    </g>
+    <rect x="26" y="26" width="388" height="278" fill="none" stroke="#2c1d09" stroke-width="2"/>
+   </svg>
+  </div>
+ </div>
+</header>
+
+<style>
+nav.route{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.route .scroll{display:flex;gap:8px;padding:10px max(5vw,16px);max-width:1240px;margin-inline:auto}
+nav.route a{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:14px;background:var(--card)}
+nav.route a b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--wall);color:var(--wink);font-size:13px}
+nav.route a.ok b{background:var(--acc);color:var(--bg)}
+</style>
+<nav class="route" aria-label="Stationer">
+ <div class="scroll">
+  <a href="#karta"><b>⌖</b>Karta</a>
+  <a href="#s1" data-s="s1"><b>1</b>Det sublima</a>
+  <a href="#s2" data-s="s2"><b>2</b>Längtan söderut</a>
+  <a href="#s3" data-s="s3"><b>3</b>Geniet</a>
+  <a href="#s4" data-s="s4"><b>4</b>Musiken</a>
+  <a href="#s5" data-s="s5"><b>5</b>Myt och nation</a>
+  <a href="#s6" data-s="s6"><b>6</b>Näcken</a>
+  <a href="#s7" data-s="s7"><b>7</b>Historien som myt</a>
+  <a href="#s8" data-s="s8"><b>8</b>Den nya tiden</a>
+  <a href="#svar"><b>✎</b>Lämna in</a>
+ </div>
+</nav>
+
+<style>
+#karta .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:start}
+#karta h2{font-size:clamp(32px,4.4vw,46px)}
+.map{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;max-width:560px}
+.map img{display:block;width:100%;height:auto}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map svg a text{font:700 26px Inter,system-ui,sans-serif;fill:#fff}
+.map svg a:focus-visible circle,.map svg a:focus-visible rect{stroke:#245f8c;stroke-width:6}
+.where{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.where li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.where b{font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;line-height:1.1;color:var(--num)}
+@media(max-width:760px){#karta .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band" id="karta">
+ <div class="wrap">
+  <div>
+   <h2>Hitta stationerna</h2>
+   <p>Alla stationer finns på mellanplanet, våning 4. Tryck på en siffra på kartan för att gå till stationen.</p>
+   <ul class="where">
+    <li><b>Sal 24 och 26</b><span>1800–1870. Station 1, 2, 3 och 5. Leta i båda salarna.</span></li>
+    <li><b>Sal 28</b><span>1870–1910. Station 4, 6 och 8, och vasen i station 5.</span></li>
+    <li><b>Sal 29</b><span>Sekelskiftet 1900, Pelarsalen. Station 7.</span></li>
+   </ul>
+   <p style="font-size:14px;color:var(--mute)">Karta: Nationalmuseum. Museets egen översikt: <a href="https://www.nationalmuseum.se/besök-museet/bra-att-veta-inför-ditt-besök/vad-finns-att-se-i-museets-alla-salar">vad som hänger i varje sal</a>.</p>
+  </div>
+  <div class="map">
+   <img src="karta-mellanplan.jpg" width="760" height="840" alt="Karta över Nationalmuseums mellanplan med salarna 24 till 29">
+   <svg viewBox="0 0 760 840" aria-label="Stationer på kartan">
+    <g fill="#6b1d26" opacity=".22">
+     <rect x="302" y="612" width="328" height="196"/>
+     <rect x="572" y="422" width="156" height="108"/>
+     <rect x="306" y="142" width="324" height="194"/>
+     <polygon points="52,336 52,142 75,142 75,85 130,32 215,32 270,85 270,140 302,140 302,336"/>
+    </g>
+    <a href="#s1"><circle cx="384" cy="770" r="24" fill="#6b1d26"/><text x="384" y="771" text-anchor="middle" dominant-baseline="central">1</text></a>
+    <a href="#s2"><circle cx="438" cy="770" r="24" fill="#6b1d26"/><text x="438" y="771" text-anchor="middle" dominant-baseline="central">2</text></a>
+    <a href="#s3"><circle cx="492" cy="770" r="24" fill="#6b1d26"/><text x="492" y="771" text-anchor="middle" dominant-baseline="central">3</text></a>
+    <a href="#s5"><circle cx="546" cy="770" r="24" fill="#6b1d26"/><text x="546" y="771" text-anchor="middle" dominant-baseline="central">5</text></a>
+    <a href="#s1"><rect x="588" y="490" width="120" height="34" rx="17" fill="#6b1d26"/><text x="648" y="508" text-anchor="middle" dominant-baseline="central">1–3, 5</text></a>
+    <a href="#s4"><circle cx="384" cy="290" r="26" fill="#6b1d26"/><text x="384" y="291" text-anchor="middle" dominant-baseline="central">4</text></a>
+    <a href="#s6"><circle cx="468" cy="290" r="26" fill="#6b1d26"/><text x="468" y="291" text-anchor="middle" dominant-baseline="central">6</text></a>
+    <a href="#s8"><circle cx="552" cy="290" r="26" fill="#6b1d26"/><text x="552" y="291" text-anchor="middle" dominant-baseline="central">8</text></a>
+    <a href="#s7"><circle cx="173" cy="292" r="26" fill="#6b1d26"/><text x="173" y="293" text-anchor="middle" dominant-baseline="central">7</text></a>
+   </svg>
+  </div>
+ </div>
+</section>
+
+<style>
+.stop{border-top:1px solid var(--line)}
+.stop .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:clamp(20px,4vw,56px)}
+.side{align-self:start}
+.num{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(64px,9vw,104px);line-height:.9;color:var(--num)}
+.stop h2{font-size:clamp(32px,4.4vw,46px);margin-top:6px}
+.sal{display:inline-block;margin-top:12px;padding:4px 12px;border-radius:999px;background:var(--wall);color:var(--wink);font-size:14px;font-weight:600}
+.lead{font-size:clamp(18px,2vw,21px);line-height:1.45;margin:0 0 18px;max-width:38em}
+.work{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+.work h3{font-size:26px}
+.work .by{color:var(--mute);margin:4px 0 10px;font-size:15px}
+.work p{margin:8px 0 0;max-width:40em}
+.stop h4{margin:22px 0 8px;font-size:15px;font-weight:600;color:var(--mute)}
+.link p{margin:0;max-width:40em}
+ul.listen{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+ul.listen li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.lk{display:flex;gap:8px}
+li[data-q] small{display:block;color:var(--mute);font-size:13px;line-height:1.3;margin-top:2px}
+.lk a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);text-decoration:none;font-size:14px;font-weight:600;color:var(--ink)}
+.lk a.sp{background:#1db954;border-color:#1db954;color:#0b1d10}
+ol.q{margin:0;padding:0;list-style:none;display:grid;gap:14px;max-width:42em;counter-reset:q}
+ol.q li{counter-increment:q}
+ol.q label{display:block;font-weight:600;margin-bottom:6px}
+ol.q label::before{content:counter(q) ". ";color:var(--num)}
+ol.q textarea{min-height:64px;resize:vertical}
+ul.more{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+ul.more a{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-size:14px;background:var(--card)}
+button{font:600 15px Inter,system-ui,sans-serif;cursor:pointer}
+button.done{margin-top:24px;min-height:48px;padding:0 20px;border-radius:999px;border:2px solid var(--num);background:transparent;color:var(--ink)}
+button.done[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+@media(max-width:760px){.stop .wrap{grid-template-columns:1fr}.side{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}.num{font-size:64px}}
+</style>
+
+<section class="stop band" id="s1">
+ <div class="wrap">
+  <div class="side"><div class="num">1</div><div><h2>Det sublima</h2><span class="sal">Sal 24 eller 26</span></div></div>
+  <div>
+   <p class="lead">Romantiken sökte naturen som skrämmer och lockar på samma gång. I det sublima blir människan liten.</p>
+   <div class="work">
+    <h3>Vattenfall i Småland</h3>
+    <p class="by">Marcus Larson, 1856</p>
+    <p>Larson målade vattenfallet i en ateljé i Paris och ville att betraktaren skulle uppleva det sublima. Han byggde bilden på fotografier, egna naturstudier och nya industriellt framställda färger.</p>
+   </div>
+   <div class="link"><h4>Koppling till musiken</h4><p>Wagner fick idén till <i>Den flygande holländaren</i> under en stormig sjöresa 1839, när skeppet sökte skydd i en norsk fjord. Mendelssohn skrev <i>Hebriderna</i> efter ett besök i Fingals grotta 1829.</p></div>
+   <h4>Lyssna</h4>
+   <ul class="listen">
+    <li data-q="Wagner Der fliegende Holländer Ouvertüre"><span>Wagner – <i>Den flygande holländaren</i>, uvertyr (1843)</span></li>
+    <li data-q="Mendelssohn The Hebrides Overture Fingal's Cave"><span>Mendelssohn – <i>Hebriderna</i> (1830)</span></li>
+   </ul>
+   <h4>Frågor</h4>
+   <ol class="q">
+    <li><label for="s1q1">Beskriv känslan i tavlan med tre ord.</label><textarea id="s1q1" rows="2"></textarea></li>
+    <li><label for="s1q2">Var finns människorna i bilden, och hur stora är de?</label><textarea id="s1q2" rows="2"></textarea></li>
+    <li><label for="s1q3">Lyssna på uvertyren till Den flygande holländaren. Vad i musiken låter mest som storm?</label><textarea id="s1q3" rows="2"></textarea></li>
+   </ol>
+   <h4>Fördjupning</h4>
+   <ul class="more">
+    <li><a href="https://artsandculture.google.com/asset/waterfall-in-småland-marcus-larson/WwG8pzKNJheQdA">Om målningen (Nationalmuseum)</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Vattenfall_i_Sm%C3%A5land">Vattenfall i Småland (Wikipedia, eng)</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/The_Flying_Dutchman_(opera)">Den flygande holländaren (Wikipedia, eng)</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/The_Hebrides_(overture)">Hebriderna (Wikipedia, eng)</a></li>
+   </ul>
+   <button class="done" data-s="s1" aria-pressed="false">Markera stationen som klar</button>
+  </div>
+ </div>
+</section>
+
+<section class="stop band" id="s2">
+ <div class="wrap">
+  <div class="side"><div class="num">2</div><div><h2>Längtan söderut</h2><span class="sal">Sal 24 eller 26</span></div></div>
+  <div>
+   <p class="lead">Längtan, <i>Sehnsucht</i>, är romantikens grundkänsla. Italien var det stora längtanslandet.</p>
+   <div class="work">
+    <h3>Utsikt mot Amalfi från Grotta dei Cappuccini</h3>
+    <p class="by">Carl Morgenstern, ca 1834–37</p>
+    <p>Målad under Morgensterns år i Italien. Leta också upp Amalia Lindegrens <i>Italiensk kvinna med barn</i>.</p>
+   </div>
+   <div class="link"><h4>Koppling till musiken</h4><p>Liszts <i>Sposalizio</i> bygger på Rafaels målning av Marias trolovning i Milano: musik skriven om en tavla. Fanny Hensels sång <i>Italien</i> trycktes under broderns namn. När drottning Victoria sjöng den för Felix 1842 fick han erkänna att systern hade skrivit den.</p></div>
+   <h4>Lyssna</h4>
+   <ul class="listen">
+    <li data-q="Mendelssohn Symphony No. 4 Italian Allegro vivace"><span>Mendelssohn – Symfoni nr 4 ”Italienska”, sats 1</span></li>
+    <li data-q="Fanny Hensel Italien"><span>Fanny Hensel – <i>Italien</i></span></li>
+    <li data-q="Liszt Années de pèlerinage Sposalizio"><span>Liszt – <i>Sposalizio</i></span></li>
+   </ul>
+   <h4>Frågor</h4>
+   <ol class="q">
+    <li><label for="s2q1">Nämn en sak i Amalfi-bilden som gör att man vill åka dit.</label><textarea id="s2q1" rows="2"></textarea></li>
+    <li><label for="s2q2">Lyssna på Italienska symfonin. Låter den glad eller vemodig? Svara med en mening.</label><textarea id="s2q2" rows="2"></textarea></li>
+    <li><label for="s2q3">Varför tror du att Fanny Hensels sång gavs ut under broderns namn?</label><textarea id="s2q3" rows="2"></textarea></li>
+   </ol>
+   <h4>Fördjupning</h4>
+   <ul class="more">
+    <li><a href="https://www.nationalmuseum.se/en/webtour/tidslinjen-1800-1870">Tidslinjen 1800–1870 (Nationalmuseum)</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Sehnsucht">Sehnsucht (Wikipedia, eng)</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Symphony_No._4_(Mendelssohn)">Italienska symfonin (Wikipedia, eng)</a></li>
+    <li><a href="https://musiclib-exhibits.library.yale.edu/exhibits/mendelssohn/zwoelf_gesaenge.htm">Fanny Hensels Italien och drottning Victoria (Yale, eng)</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Ann%C3%A9es_de_p%C3%A8lerinage">Années de pèlerinage (Wikipedia, eng)</a></li>
+   </ul>
+   <button class="done" data-s="s2" aria-pressed="false">Markera stationen som klar</button>
+  </div>
+ </div>
+</section>
+
+<section class="stop band" id="s3">
+ <div class="wrap">
+  <div class="side"><div class="num">3</div><div><h2>Geniet och revolutionen</h2><span class="sal">Sal 24 eller 26</span></div></div>
+  <div>
+   <p class="lead">Courbet målade sig själv som cellist 1847, i samma Paris där Chopin och Liszt var tidens stjärnor.</p>
+   <div class="work">
+    <h3>Violoncellisten (självporträtt)</h3>
+    <p class="by">Gustave Courbet, 1847</p>
+    <p>Den visades på Parissalongen 1848, där kritikerna jämförde ljusdunklet med Rembrandts självporträtt. Courbet spelade själv fiol och skrev egna sånger.</p>
+   </div>
+   <div class="link"><h4>Koppling till musiken</h4><p>Chopins cellosonat uruppfördes, utan första satsen, på hans sista Pariskonsert i februari 1848. Liszt avslutade sin turnékarriär som virtuos 1847. Året därpå svepte revolutionerna över Europa, och Wagner deltog själv i majupproret i Dresden 1849 och fick fly landet.</p></div>
+   <h4>Lyssna</h4>
+   <ul class="listen">
+    <li data-q="Chopin Cello Sonata Op. 65 Largo"><span>Chopin – Cellosonat g-moll op. 65, III. Largo</span></li>
+    <li data-q="Liszt Hungarian Rhapsody No. 2"><span>Liszt – Ungersk rapsodi nr 2 (1847)</span></li>
+   </ul>
+   <h4>Frågor</h4>
+   <ol class="q">
+    <li><label for="s3q1">Vilket ord passar bäst på hur Courbet vill bli sedd: geni, rebell, drömmare eller något annat?</label><textarea id="s3q1" rows="2"></textarea></li>
+    <li><label for="s3q2">Var kommer ljuset ifrån i tavlan, och vad lyser det upp?</label><textarea id="s3q2" rows="2"></textarea></li>
+    <li><label for="s3q3">Lyssna på Liszt och Chopin. Vem av dem liknar Courbet mest här? Motivera kort.</label><textarea id="s3q3" rows="2"></textarea></li>
+   </ol>
+   <h4>Fördjupning</h4>
+   <ul class="more">
+    <li><a href="https://collection.nationalmuseum.se/en/collection/item/20159">Om målningen (Nationalmuseum)</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Gustave_Courbet">Gustave Courbet (Wikipedia, eng)</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Cello_Sonata_(Chopin)">Chopins cellosonat (Wikipedia, eng)</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Hungarian_Rhapsody_No._2">Ungersk rapsodi nr 2 (Wikipedia, eng)</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Revolutions_of_1848">Revolutionerna 1848 (Wikipedia, eng)</a></li>
+   </ul>
+   <button class="done" data-s="s3" aria-pressed="false">Markera stationen som klar</button>
+  </div>
+ </div>
+</section>
+
+<section class="stop band" id="s4">
+ <div class="wrap">
+  <div class="side"><div class="num">4</div><div><h2>Musiken, den högsta konsten</h2><span class="sal">Sal 28</span></div></div>
+  <div>
+   <p class="lead">Romantikerna såg musiken som den högsta konsten, eftersom den når det som ord och bilder inte når. Här har en målare försökt måla ett ljud.</p>
+   <div class="work">
+    <h3>Orgelläktaren (À l'Orgue)</h3>
+    <p class="by">Henry Lerolle, ca 1885</p>
+    <p>När tavlan visades sa flera i publiken att de väntade sig att kvinnan skulle börja sjunga. Lerolle fick höra att högra delen av bilden såg tom ut. Han svarade att den var reserverad för sångens klang. I en större version av motivet sitter Lerolles egen familj på läktaren, och vid orgeln hans svåger, kompositören Ernest Chausson.</p>
+   </div>
+   <div class="link"><h4>Koppling till musiken</h4><p>Författaren E.T.A. Hoffmann kallade 1810 musiken för den mest romantiska av alla konster. Chopins nocturner och Chaussons sånger är musik som försöker säga det som inte går att säga med ord.</p></div>
+   <h4>Lyssna</h4>
+   <ul class="listen">
+    <li data-q="Chopin Nocturne Op. 9 No. 2"><span>Chopin – Nocturne op. 9 nr 2</span></li>
+    <li data-q="Chausson Le temps des lilas"><span>Chausson – <i>Le temps des lilas</i></span></li>
+   </ul>
+   <h4>Frågor</h4>
+   <ol class="q">
+    <li><label for="s4q1">Vad tror du att kvinnan ska sjunga? Gissa med några ord.</label><textarea id="s4q1" rows="2"></textarea></li>
+    <li><label for="s4q2">Lerolle lämnade högra delen av bilden tom för sången. Fungerar det? Svara ja eller nej och varför.</label><textarea id="s4q2" rows="2"></textarea></li>
+    <li><label for="s4q3">Lyssna på Chopins nocturne. Vad kan musiken säga som en målning inte kan?</label><textarea id="s4q3" rows="2"></textarea></li>
+   </ol>
+   <h4>Fördjupning</h4>
+   <ul class="more">
+    <li><a href="https://collection.nationalmuseum.se/en/collection/item/183634/">Om målningen (Nationalmuseum, eng)</a></li>
+    <li><a href="https://www.metmuseum.org/art/collection/search/436880">Den större versionen (Metropolitan Museum, eng)</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Ernest_Chausson">Ernest Chausson (Wikipedia, eng)</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/E._T._A._Hoffmann">E.T.A. Hoffmann (Wikipedia, eng)</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Nocturnes,_Op._9_(Chopin)">Chopins nocturner op. 9 (Wikipedia, eng)</a></li>
+   </ul>
+   <button class="done" data-s="s4" aria-pressed="false">Markera stationen som klar</button>
+  </div>
+ </div>
+</section>
+
+<section class="stop band" id="s5">
+ <div class="wrap">
+  <div class="side"><div class="num">5</div><div><h2>Myt och nationalromantik</h2><span class="sal">Sal 24 eller 26, vasen i sal 28</span></div></div>
+  <div>
+   <p class="lead">Nordiska myter och sagor var på modet i Sverige på 1860- och 70-talen, samtidigt som Wagner byggde Nibelungens ring på samma gudavärld.</p>
+   <div class="work">
+    <h3>Älvalek</h3>
+    <p class="by">August Malmström, 1866</p>
+    <p>Leta också upp Gustavsbergs vas med motiv ur <i>Tors strid med jättarna</i> från 1873. Mårten Eskil Winges målning från 1872 drog stora besöksmassor men ligger i dag i magasin. Den har i modern tid tolkats som nationalistisk, bland annat för hakkorset på Tors bälte, på hans tid en vanlig solsymbol.</p>
+   </div>
+   <div class="link"><h4>Koppling till musiken</h4><p>Ringen uruppfördes i sin helhet i Bayreuth 1876, tre år efter vasen. I finalen av <i>Rhenguldet</i> svingar åskguden Donner, Wagners Tor, sin hammare och framkallar åskan innan gudarna tågar in i Valhall.</p></div>
+   <h4>Lyssna</h4>
+   <ul class="listen">
+    <li data-q="Gade Elverskud"><span>Niels W. Gade – <i>Elverskud</i> (1854)</span></li>
+    <li data-q="Wagner Das Rheingold Entry of the Gods into Valhalla"><span>Wagner – <i>Rhenguldet</i>: Gudarnas intåg i Valhall</span></li>
+    <li data-q="Wagner Ride of the Valkyries"><span>Wagner – Valkyrieritten (1870)</span></li>
+   </ul>
+   <h4>Frågor</h4>
+   <ol class="q">
+    <li><label for="s5q1">Vilka varelser ser du i Älvalek, och vad gör de?</label><textarea id="s5q1" rows="2"></textarea></li>
+    <li><label for="s5q2">Lyssna på Gudarnas intåg i Valhall. Var i musiken hör du åskan eller hammaren?</label><textarea id="s5q2" rows="2"></textarea></li>
+    <li><label for="s5q3">Kan ett konstverk bära ansvar för hur det används senare? Svara ja eller nej och motivera med en mening.</label><textarea id="s5q3" rows="2"></textarea></li>
+   </ol>
+   <h4>Fördjupning</h4>
+   <ul class="more">
+    <li><a href="https://artsandculture.google.com/asset/dancing-fairies-august-malmström/vwEzlg8fF50zZg">Om Älvalek (Nationalmuseum)</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Dancing_Fairies">Älvalek (Wikipedia, eng)</a></li>
+    <li><a href="https://collection.nationalmuseum.se/en/collection/item/104793/">Vasen (Nationalmuseum)</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Thor%27s_Fight_with_the_Giants">Tors strid med jättarna (Wikipedia, eng)</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Elverskud">Elverskud (Wikipedia, eng)</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Das_Rheingold">Rhenguldet (Wikipedia, eng)</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Ride_of_the_Valkyries">Valkyrieritten (Wikipedia, eng)</a></li>
+   </ul>
+   <button class="done" data-s="s5" aria-pressed="false">Markera stationen som klar</button>
+  </div>
+ </div>
+</section>
+
+<section class="stop band" id="s6">
+ <div class="wrap">
+  <div class="side"><div class="num">6</div><div><h2>Den demoniske spelmannen</h2><span class="sal">Sal 28</span></div></div>
+  <div>
+   <p class="lead">Näcken är folktrons farlige spelman, och 1800-talet gav samma roll åt sina virtuoser.</p>
+   <div class="work">
+    <h3>Näcken</h3>
+    <p class="by">Ernst Josephson, 1882–83</p>
+    <p>Enligt folktron lockar näckens fiolspel ner lyssnarna i vattnet, där de drunknar. Motivet har också lästs som en bild av konstnären som offrar gemenskap för sin konst.</p>
+   </div>
+   <div class="link"><h4>Koppling till musiken</h4><p>Paganini sades ha sålt sin själ till djävulen, och Liszt ville bli pianots Paganini. I Liszts <i>Mefistovals nr 1</i> tar Mefistofeles fiolen på ett bybröllop och förtrollar gästerna.</p></div>
+   <h4>Lyssna</h4>
+   <ul class="listen">
+    <li data-q="Näckens polska"><span><i>Näckens polska</i></span></li>
+    <li data-q="Paganini Caprice No. 24"><span>Paganini – Caprice nr 24</span></li>
+    <li data-q="Liszt Mephisto Waltz No. 1"><span>Liszt – Mefistovals nr 1</span></li>
+   </ul>
+   <h4>Frågor</h4>
+   <ol class="q">
+    <li><label for="s6q1">Hur skulle näckens musik låta? Beskriv med tre ord.</label><textarea id="s6q1" rows="2"></textarea></li>
+    <li><label for="s6q2">Lyssna på Mefistovalsen eller Paganinis caprice. Vad i musiken låter ”djävulskt”?</label><textarea id="s6q2" rows="2"></textarea></li>
+    <li><label for="s6q3">Vad offrar konstnären för sin konst, om näcken är en bild av konstnären?</label><textarea id="s6q3" rows="2"></textarea></li>
+   </ol>
+   <h4>Fördjupning</h4>
+   <ul class="more">
+    <li><a href="https://artsandculture.google.com/asset/the-water-sprite-ernst-josephsson/SQGw1mkndb5HpA">Om målningen (Nationalmuseum)</a></li>
+    <li><a href="https://collection.goteborgskonstmuseum.se/en/collection/item/2076/">Josephsons andra Näcken (Göteborgs konstmuseum, eng)</a></li>
+    <li><a href="https://sv.wikipedia.org/wiki/N%C3%A4cken">Näcken i folktron (Wikipedia)</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/24_Caprices_for_Solo_Violin_(Paganini)">Paganinis capricer (Wikipedia, eng)</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Mephisto_Waltzes">Mefistovalserna (Wikipedia, eng)</a></li>
+   </ul>
+   <button class="done" data-s="s6" aria-pressed="false">Markera stationen som klar</button>
+  </div>
+ </div>
+</section>
+
+<section class="stop band" id="s7">
+ <div class="wrap">
+  <div class="side"><div class="num">7</div><div><h2>Historien som myt</h2><span class="sal">Sal 29, Pelarsalen</span></div></div>
+  <div>
+   <p class="lead">Romantiken gjorde det förflutna till nationens gemensamma berättelse, och få bilder visar det tydligare än <i>Karl XII:s likfärd</i>.</p>
+   <div class="work">
+    <h3>Karl XII:s likfärd</h3>
+    <p class="by">Gustaf Cederström, 1884</p>
+    <p>Scenen är påhittad: Cederström lät likfärden smälta samman med general Armfeldts katastrofala återtåg över fjällen. Originalet från 1878 köptes av en rysk storfurste. Upprördheten blev så stor att en insamling bekostade den här repliken åt Nationalmuseum.</p>
+   </div>
+   <div class="link"><h4>Koppling till musiken</h4><p>Chopin skrev sina polonäser i exil i Paris, efter att det polska upproret 1830–31 slagits ner. Schumann kallade hans musik för kanoner begravda i blommor. Sibelius <i>Finlandia</i> (1899) blev en protest mot det ryska förtrycket av Finland.</p></div>
+   <h4>Lyssna</h4>
+   <ul class="listen">
+    <li data-q="Chopin Polonaise Op. 53 Heroic"><span>Chopin – Polonäs As-dur op. 53, ”Heroisk” (1842)</span></li>
+    <li data-q="Sibelius Finlandia"><span>Sibelius – <i>Finlandia</i></span></li>
+   </ul>
+   <h4>Frågor</h4>
+   <ol class="q">
+    <li><label for="s7q1">Vilken stämning har tavlan? Ett ord räcker.</label><textarea id="s7q1" rows="2"></textarea></li>
+    <li><label for="s7q2">Scenen har aldrig hänt. Varför målar man den ändå?</label><textarea id="s7q2" rows="2"></textarea></li>
+    <li><label for="s7q3">Lyssna på Finlandia eller polonäsen. Nämn en sak i musiken som gör den ”nationell”.</label><textarea id="s7q3" rows="2"></textarea></li>
+   </ol>
+   <h4>Fördjupning</h4>
+   <ul class="more">
+    <li><a href="https://artsandculture.google.com/asset/wd/YAGDNp0MUOntjA">Om målningen (Nationalmuseum)</a></li>
+    <li><a href="https://sv.wikipedia.org/wiki/Karl_XII:s_likf%C3%A4rd">Karl XII:s likfärd (Wikipedia)</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Polonaise_in_A-flat_major,_Op._53_(Chopin)">Heroiska polonäsen (Wikipedia, eng)</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Finlandia">Finlandia (Wikipedia, eng)</a></li>
+   </ul>
+   <button class="done" data-s="s7" aria-pressed="false">Markera stationen som klar</button>
+  </div>
+ </div>
+</section>
+
+<section class="stop band" id="s8">
+ <div class="wrap">
+  <div class="side"><div class="num">8</div><div><h2>Den nya tiden</h2><span class="sal">Sal 28</span></div></div>
+  <div>
+   <p class="lead">Vid 1800-talets slut kunde kvinnor bli yrkesmusiker på allvar. Det syns i porträttet av en ung violinist på väg ut i världen.</p>
+   <div class="work">
+    <h3>Sigrid Lindberg, violinist</h3>
+    <p class="by">Hildegard Thorell, 1890</p>
+    <p>Lindberg stod i begrepp att börja vid konservatoriet i Paris när Thorell porträtterade henne, och hon blev sedan en efterfrågad solist i Europa.</p>
+   </div>
+   <div class="link"><h4>Koppling till musiken</h4><p>Amanda Maier blev 1872 den första kvinnan som tog examen som musikdirektör vid konservatoriet i Stockholm. Hon skrev sin violinsonat i h-moll 1873, som 21-åring.</p></div>
+   <h4>Lyssna</h4>
+   <ul class="listen">
+    <li data-q="Amanda Maier Violin Sonata B minor"><span>Amanda Maier – Violinsonat h-moll, sats 1</span></li>
+   </ul>
+   <h4>Frågor</h4>
+   <ol class="q">
+    <li><label for="s8q1">Jämför med Courbets cellist i station 3. Nämn en skillnad i hur musikern skildras.</label><textarea id="s8q1" rows="2"></textarea></li>
+    <li><label for="s8q2">Varför tror du att Sigrid Lindberg och Amanda Maier är nästan bortglömda i dag?</label><textarea id="s8q2" rows="2"></textarea></li>
+   </ol>
+   <h4>Fördjupning</h4>
+   <ul class="more">
+    <li><a href="https://www.nationalmuseum.se/en/om-nationalmuseum/nyheter/porträtt-av-kvinnliga-målare-till-nationalmuseums-samlingar">Om porträttet (Nationalmuseum, eng)</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Sigrid_Lindberg">Sigrid Lindberg (Wikipedia, eng)</a></li>
+    <li><a href="https://www.kammarmusikforbundet.se/wp-content/uploads/2019/11/Maier.pdf">Om Maiers violinsonat (Kammarmusikförbundet, pdf)</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Amanda_R%C3%B6ntgen-Maier">Amanda Maier (Wikipedia, eng)</a></li>
+   </ul>
+   <button class="done" data-s="s8" aria-pressed="false">Markera stationen som klar</button>
+  </div>
+ </div>
+</section>
+
+<style>
+#svar{background:var(--wall);color:var(--wink)}
+#svar h2{font-size:clamp(32px,4.4vw,46px)}
+#svar p{max-width:38em}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.acts button{min-height:48px;padding:0 22px;border-radius:999px;border:2px solid var(--wink)}
+#kopiera{background:var(--wink);color:#3c0f15}
+#rensa{background:transparent;color:var(--wink)}
+#status{min-height:1.6em;margin-top:12px;font-weight:600}
+#manual{display:none;margin-top:12px;min-height:180px;color:#1d1214;background:#fff;border:0}
+</style>
+<section class="band" id="svar">
+ <div class="wrap">
+  <h2>Lämna in dina svar</h2>
+  <p>Svaren sparas i telefonen medan du går runt. När du är klar kopierar du dem och klistrar in dem där din lärare har bett dig lämna in. Bara frågor du har svarat på kommer med.</p>
+  <p>Du har svarat på <b id="antal">0</b> frågor.</p>
+  <div class="acts">
+   <button id="kopiera" type="button">Kopiera mina svar</button>
+   <button id="rensa" type="button">Rensa alla svar</button>
+  </div>
+  <p id="status" aria-live="polite"></p>
+  <textarea id="manual" readonly aria-label="Dina svar som text"></textarea>
+ </div>
+</section>
+
+<style>
+#lista h2{font-size:clamp(32px,4.4vw,46px);margin-bottom:6px}
+#lista ol{margin:18px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:8px;counter-reset:t}
+#lista ol li{counter-increment:t;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+#lista ol li>span::before{content:counter(t) ". ";color:var(--mute)}
+#lista .lk a{min-height:40px;padding:0 12px}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:36px}
+.info div{padding:16px 18px;border:1px solid var(--line);border-radius:10px}
+.info b{display:block;margin-bottom:4px}
+footer{padding:24px max(5vw,16px) 40px;color:var(--mute);font-size:14px;max-width:1240px;margin-inline:auto}
+</style>
+<section class="band" id="lista">
+ <div class="wrap">
+  <h2>All musik</h2>
+  <p>Arton spår, ordnade efter station. Ta med egna hörlurar.</p>
+  <ol>
+   <li data-q="Wagner Der fliegende Holländer Ouvertüre"><span>Wagner – <i>Den flygande holländaren</i>: Uvertyr</span></li>
+   <li data-q="Mendelssohn The Hebrides Overture Fingal's Cave"><span>Mendelssohn – <i>Hebriderna</i></span></li>
+   <li data-q="Mendelssohn Symphony No. 4 Italian Allegro vivace"><span>Mendelssohn – Symfoni nr 4 ”Italienska”: I</span></li>
+   <li data-q="Fanny Hensel Italien"><span>Fanny Hensel – <i>Italien</i></span></li>
+   <li data-q="Liszt Années de pèlerinage Sposalizio"><span>Liszt – <i>Sposalizio</i></span></li>
+   <li data-q="Chopin Cello Sonata Op. 65 Largo"><span>Chopin – Cellosonat op. 65: III. Largo</span></li>
+   <li data-q="Liszt Hungarian Rhapsody No. 2"><span>Liszt – Ungersk rapsodi nr 2</span></li>
+   <li data-q="Chopin Nocturne Op. 9 No. 2"><span>Chopin – Nocturne op. 9 nr 2</span></li>
+   <li data-q="Chausson Le temps des lilas"><span>Chausson – <i>Le temps des lilas</i></span></li>
+   <li data-q="Gade Elverskud"><span>Gade – <i>Elverskud</i></span></li>
+   <li data-q="Wagner Das Rheingold Entry of the Gods into Valhalla"><span>Wagner – Gudarnas intåg i Valhall</span></li>
+   <li data-q="Wagner Ride of the Valkyries"><span>Wagner – Valkyrieritten</span></li>
+   <li data-q="Näckens polska"><span><i>Näckens polska</i></span></li>
+   <li data-q="Paganini Caprice No. 24"><span>Paganini – Caprice nr 24</span></li>
+   <li data-q="Liszt Mephisto Waltz No. 1"><span>Liszt – Mefistovals nr 1</span></li>
+   <li data-q="Chopin Polonaise Op. 53 Heroic"><span>Chopin – Polonäs As-dur op. 53</span></li>
+   <li data-q="Sibelius Finlandia"><span>Sibelius – <i>Finlandia</i></span></li>
+   <li data-q="Amanda Maier Violin Sonata B minor"><span>Amanda Maier – Violinsonat h-moll: I</span></li>
+  </ol>
+  <div class="info">
+   <div><b>Inträde</b>Gratis för alla under 20 år.</div>
+   <div><b>Väskor</b>Högst 40 × 20 × 25 cm in i salarna. Större väskor och jackor lämnas i skåpen på nedre botten.</div>
+   <div><b>Ljud</b>Lyssna i hörlurar, så att andra besökare får vara i fred.</div>
+  </div>
+ </div>
+</section>
+<footer>Fakta från Nationalmuseum, museets samlingsdatabas och Google Arts &amp; Culture. Spotify- och YouTube-knapparna öppnar utvalda inspelningar, inte alltid samma på båda ställena.</footer>
+
+<script>
+{
+ const KEY='nm-romantik-v2',OLD='nm-romantik-v1',ids=['s1','s2','s3','s4','s5','s6','s7','s8'];
+ let st={name:'',a:{},done:[]};
+ try{const raw=localStorage.getItem(KEY);if(raw)st=Object.assign(st,JSON.parse(raw));else{const o=localStorage.getItem(OLD);if(o)st.done=JSON.parse(o).filter(i=>ids.includes(i))}}catch(e){}
+ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+ const SP={
+  "Wagner Der fliegende Holländer Ouvertüre":["https://open.spotify.com/track/3P7Fcv2SELYYXUGOXX8Nb8?utm_source=anthropic&utm_medium=claude&go=1&nap_web=1&request_id=9eb1f45a-0586-4d6f-b351-f63b1e54b572","Staatskapelle Berlin, Daniel Barenboim"],
+  "Mendelssohn The Hebrides Overture Fingal's Cave":["https://open.spotify.com/track/0SqGp5s2YGtAJu6lHMyCX8?utm_source=anthropic&utm_medium=claude&go=1&nap_web=1&request_id=74d29280-a6f3-4861-ab01-c77a1dea56fa","London Symphony Orchestra, John Eliot Gardiner"],
+  "Mendelssohn Symphony No. 4 Italian Allegro vivace":["https://open.spotify.com/track/4lRvj3AAqZIwUXKic2Qt8X?utm_source=anthropic&utm_medium=claude&go=1&nap_web=1&request_id=c1bf3717-6d2a-4d5a-8644-c72944454a40","Tonhalle-Orchester Zürich, Paavo Järvi"],
+  "Fanny Hensel Italien":["https://open.spotify.com/track/0d7yYFOmDdWPCJvDbUPK08?utm_source=anthropic&utm_medium=claude&go=1&nap_web=1&request_id=9dbb4a95-8ee3-4fe1-b137-5e1de990f92b","Christina Högman, Roland Pöntinen"],
+  "Liszt Années de pèlerinage Sposalizio":["https://open.spotify.com/track/4c0ODBPrZq5sdP37uX11Aj?utm_source=anthropic&utm_medium=claude&go=1&nap_web=1&request_id=1381cf29-8633-4e13-9a51-9150c8414ecc","Arcadi Volodos"],
+  "Chopin Cello Sonata Op. 65 Largo":["https://open.spotify.com/track/6GGOootxaFDjwzdyQTAppV?utm_source=anthropic&utm_medium=claude&go=1&nap_web=1&request_id=f88bfb28-a39d-4abc-bd40-b3d0279c4040","Jacqueline du Pré, Daniel Barenboim"],
+  "Liszt Hungarian Rhapsody No. 2":["https://open.spotify.com/track/7CIoJE0JfVFcmmUY3fFojH?utm_source=anthropic&utm_medium=claude&go=1&nap_web=1&request_id=5dc64532-9be8-431d-8211-dddd4d860d46","Vladimir Horowitz"],
+  "Chopin Nocturne Op. 9 No. 2":["https://open.spotify.com/track/4xM7Pn22IXIyQS4wNncbvT?utm_source=anthropic&utm_medium=claude&go=1&nap_web=1&request_id=047349ea-f830-4a4e-934a-3c46c3aacfc8","Staffan Scheja"],
+  "Chausson Le temps des lilas":["https://open.spotify.com/track/4wdVlkNN5T8btcdxdNEwlS?utm_source=anthropic&utm_medium=claude&go=1&nap_web=1&request_id=384be06c-5fee-4a49-b540-4733b87fcd86","Nathalie Stutzmann"],
+  "Gade Elverskud":["https://open.spotify.com/album/3vVm5quN2itGhUFmIAIARv?utm_source=anthropic&utm_medium=claude&go=1&nap_web=1&request_id=4c3fd4e0-9b1f-413e-99c3-421cc1122e28","Tivoli Symphony Orchestra, Michael Schønwandt (hela verket)"],
+  "Wagner Das Rheingold Entry of the Gods into Valhalla":["https://open.spotify.com/track/4rLdt43OqJ2C2QzGEXm3ba?utm_source=anthropic&utm_medium=claude&go=1&nap_web=1&request_id=99c27790-8621-4b88-9881-ba3dd56b6292","Philharmonia Orchestra, Otto Klemperer"],
+  "Wagner Ride of the Valkyries":["https://open.spotify.com/track/6NUDX9BO3aj5iE4a0FZl7X?utm_source=anthropic&utm_medium=claude&go=1&nap_web=1&request_id=c2a51f4a-d626-4e3a-b08a-239f2bc058a6","Berliner Philharmoniker, Klaus Tennstedt"],
+  "Näckens polska":["https://open.spotify.com/track/4dtSS5ZjpjR0qcMSJl3Y2p?utm_source=anthropic&utm_medium=claude&go=1&nap_web=1&request_id=beeae7c9-fa49-4e34-ac69-c83435e16d1b","Magnus Gustafsson"],
+  "Paganini Caprice No. 24":["https://open.spotify.com/track/6cC6h5E351deEGFd7Kh9uy?utm_source=anthropic&utm_medium=claude&go=1&nap_web=1&request_id=88628c78-b030-4433-bd82-80474f659161","Itzhak Perlman"],
+  "Liszt Mephisto Waltz No. 1":["https://open.spotify.com/track/0h4Yg2192HQ8jHEcGj2Piy?utm_source=anthropic&utm_medium=claude&go=1&nap_web=1&request_id=fd7b1c32-b3ae-4755-b4aa-d22985a0419d","Evgeny Kissin"],
+  "Chopin Polonaise Op. 53 Heroic":["https://open.spotify.com/track/7jQhyzqfbLjQwEFUrWsaYE?utm_source=anthropic&utm_medium=claude&go=1&nap_web=1&request_id=d4d4b687-22c7-4a66-a5fd-cbffad585b9b","Martha Argerich"],
+  "Sibelius Finlandia":["https://open.spotify.com/track/5vWB9HbTnP0n6aXZpMqBiQ?utm_source=anthropic&utm_medium=claude&go=1&nap_web=1&request_id=8beaca15-f2db-4954-956c-7a9867e475e4","Helsinki Philharmonic Orchestra, Okko Kamu"],
+  "Amanda Maier Violin Sonata B minor":["https://open.spotify.com/track/32qQDXbD9DWlCJBVyERb6e?utm_source=anthropic&utm_medium=claude&go=1&nap_web=1&request_id=3fcc06f6-541f-4248-827a-8b8287f4ede5","Cecilia Zilliacus, Bengt Forsberg"]
+ };
+ const YT={
+  "Wagner Der fliegende Holländer Ouvertüre":"Ezqen5-UxlQ",
+  "Mendelssohn The Hebrides Overture Fingal's Cave":"UZXePb9owsA",
+  "Mendelssohn Symphony No. 4 Italian Allegro vivace":"U85_jtMYiio",
+  "Fanny Hensel Italien":"7ydp881gh-I",
+  "Liszt Années de pèlerinage Sposalizio":"798Ri0El5QE",
+  "Chopin Cello Sonata Op. 65 Largo":"N5ax9wMwosE",
+  "Liszt Hungarian Rhapsody No. 2":"LdH1hSWGFGU",
+  "Chopin Nocturne Op. 9 No. 2":"Jie4HIsMwHk",
+  "Chausson Le temps des lilas":"T_5FvTYhc8c",
+  "Gade Elverskud":"Dd89Jl1B48M",
+  "Wagner Das Rheingold Entry of the Gods into Valhalla":"3uLRXA4GUkA",
+  "Wagner Ride of the Valkyries":"3zMi2ncdrF4",
+  "Näckens polska":"wC0pvn1zN_A",
+  "Paganini Caprice No. 24":"MFvdjfPIeDA",
+  "Liszt Mephisto Waltz No. 1":"3D77N5uc_sg",
+  "Chopin Polonaise Op. 53 Heroic":"DueIOSJ_q_E",
+  "Sibelius Finlandia":"Sh1L-8T5hu0",
+  "Amanda Maier Violin Sonata B minor":"5_tD14_Mq-E"
+ };
+ const sp=q=>SP[q]?SP[q][0]:'https://open.spotify.com/search/'+encodeURIComponent(q);
+ const yt=q=>YT[q]?'https://www.youtube.com/watch?v='+YT[q]:'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
+ for(const li of document.querySelectorAll('li[data-q]')){
+  const q=li.dataset.q,d=document.createElement('span');d.className='lk';
+  if(SP[q]){const s=li.querySelector('span'),m=document.createElement('small');m.textContent=SP[q][1];s.append(m)}
+  const a=document.createElement('a');a.className='sp';a.href=sp(q);a.textContent='Spotify';a.target='_blank';a.rel='noopener';
+  const b=document.createElement('a');b.href=yt(q);b.textContent='YouTube';b.target='_blank';b.rel='noopener';
+  d.append(a,b);li.append(d);
+ }
+ for(const a of document.querySelectorAll('ul.more a'))a.target='_blank',a.rel='noopener';
+ const namn=document.getElementById('namn'),antal=document.getElementById('antal'),status=document.getElementById('status'),manual=document.getElementById('manual');
+ const tas=[...document.querySelectorAll('ol.q textarea')];
+ const done=new Set(st.done);
+ const count=()=>{antal.textContent=tas.filter(t=>t.value.trim()).length};
+ const paint=()=>{
+  for(const btn of document.querySelectorAll('button.done')){const on=done.has(btn.dataset.s);btn.setAttribute('aria-pressed',on);btn.textContent=on?'Klar ✓':'Markera stationen som klar'}
+  for(const a of document.querySelectorAll('nav.route a[data-s]'))a.classList.toggle('ok',done.has(a.dataset.s));
+  const n=ids.filter(i=>done.has(i)).length;
+  document.getElementById('n').textContent=n;
+  document.getElementById('bar').style.width=(n/ids.length*100)+'%';
+ };
+ namn.value=st.name||'';
+ namn.addEventListener('input',()=>{st.name=namn.value;save()});
+ for(const t of tas){t.value=st.a[t.id]||'';t.addEventListener('input',()=>{st.a[t.id]=t.value;save();count()})}
+ for(const btn of document.querySelectorAll('button.done'))btn.addEventListener('click',()=>{
+  const s=btn.dataset.s;done.has(s)?done.delete(s):done.add(s);st.done=[...done];save();paint();
+ });
+ const text=()=>{
+  const out=['Romantiken på Nationalmuseum – svar','Namn: '+(namn.value.trim()||'(inget namn)'),''];
+  for(const id of ids){
+   const sec=document.getElementById(id),rows=[];
+   for(const li of sec.querySelectorAll('ol.q li')){
+    const t=li.querySelector('textarea');if(!t.value.trim())continue;
+    rows.push(li.querySelector('label').textContent.trim(),'Svar: '+t.value.trim(),'');
+   }
+   if(rows.length)out.push('Station '+sec.querySelector('.num').textContent+' · '+sec.querySelector('h2').textContent,...rows);
+  }
+  return out.join('\n');
+ };
+ let armed=false;
+ document.getElementById('kopiera').addEventListener('click',async()=>{
+  const s=text();manual.style.display='none';
+  try{await navigator.clipboard.writeText(s);status.textContent='Kopierat! Klistra in svaren där din lärare har sagt.'}
+  catch(e){manual.value=s;manual.style.display='block';manual.focus();manual.select();status.textContent='Markera texten nedan och kopiera den.'}
+ });
+ const rensa=document.getElementById('rensa');
+ rensa.addEventListener('click',()=>{
+  if(!armed){armed=true;rensa.textContent='Säker? Tryck igen';status.textContent='Alla svar och avbockningar raderas.';setTimeout(()=>{armed=false;rensa.textContent='Rensa alla svar'},4000);return}
+  armed=false;rensa.textContent='Rensa alla svar';
+  for(const t of tas)t.value='';st.a={};done.clear();st.done=[];save();paint();count();manual.style.display='none';status.textContent='Svaren är rensade.';
+ });
+ paint();count();
+}
+</script>
+</body>
+</html>

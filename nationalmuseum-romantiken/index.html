@@ -46,6 +46,12 @@ header p{max-width:34em;margin:14px 0 0;font-size:17px;opacity:.92}
 .who{margin-top:20px;max-width:340px}
 .who label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
 .who input{background:rgba(255,255,255,.95);color:#1d1214;border:0}
+.namnrad{display:flex;gap:8px}.namnrad input{flex:1}.namnrad[hidden],.namnklar[hidden]{display:none}
+#namnok{flex:none;min-height:44px;padding:0 20px;border:0;border-radius:8px;background:#9cc7e6;color:#14202e;font:600 16px Inter,system-ui,sans-serif;cursor:pointer}
+header p.namnklar{display:flex;align-items:center;gap:14px;margin:0;font-size:20px;opacity:1}
+#namnandra{background:none;border:0;padding:10px 4px;color:var(--wink);text-decoration:underline;font:15px Inter,system-ui,sans-serif;cursor:pointer}
+#namnandra[hidden]{display:none}
+header p.namnhint{margin:6px 0 0;font-size:14px;font-weight:600}.namnhint:empty{display:none}
 .prog{display:inline-flex;align-items:center;gap:10px;margin-top:16px;padding:10px 16px;border:1px solid rgba(246,236,233,.35);border-radius:999px;font-weight:600}
 .prog i{display:block;width:120px;height:6px;border-radius:3px;background:rgba(246,236,233,.25);overflow:hidden}
 .prog i b{display:block;height:100%;width:0;background:#9cc7e6}
@@ -61,7 +67,7 @@ header p.samla{font-size:15px;font-weight:600;margin-top:10px}
    <p>Åtta stationer genom romantikens tankevärld, inför Chopin, Liszt och Wagner. Gå i vilken ordning du vill, lyssna, och svara kort på de frågor du hinner. Du behöver inte hinna alla stationer.</p>
    <p class="tips">Tryck på <b>⏱ Starta</b> i menyraden när du ställer dig framför ett verk. Efter en minut blir knappen blå. Sedan får du gärna stanna och titta vidare.</p>
    <p class="samla" id="samla-info" hidden></p>
-   <div class="who"><label for="namn">Namn eller grupp</label><input id="namn" autocomplete="name" placeholder="Till exempel Alva och Sam"></div>
+   <div class="who"><label for="namn">Namn eller grupp</label><div class="namnrad"><input id="namn" autocomplete="name" enterkeyhint="done" placeholder="Till exempel Alva och Sam"><button type="button" id="namnok">OK</button></div><p class="namnklar" id="namnklar" hidden><b id="namnvisa"></b><button type="button" id="namnandra">Ändra</button></p><p class="namnhint" id="namnhint" aria-live="polite"></p></div>
    <div class="prog" aria-live="polite"><span><span id="n">0</span> av 8 stationer klara</span><i><b id="bar"></b></i></div>
   </div>
   <div class="art">
@@ -638,11 +644,12 @@ footer{padding:24px max(5vw,16px) 40px;color:var(--mute);font-size:14px;max-widt
  const paket=id=>{
   const sec=document.getElementById(id),svar=[];
   [...sec.querySelectorAll('ol.q li')].forEach((li,i)=>{const t=(st.a[li.querySelector('textarea').id]||'').trim();if(t)svar.push({nr:i+1,fraga:li.querySelector('label').textContent.trim(),text:t})});
-  return{tur:TUR,titel:TITEL,enhet:st.enhet,namn:namn.value.trim(),station:sec.querySelector('.num').textContent.trim()+' · '+sec.querySelector('h2').textContent.trim(),nr:ids.indexOf(id)+1,svar};
+  return{tur:TUR,titel:TITEL,enhet:st.enhet,namn:(st.name||'').trim(),station:sec.querySelector('.num').textContent.trim()+' · '+sec.querySelector('h2').textContent.trim(),nr:ids.indexOf(id)+1,svar};
  };
  let skickar=false;
  const skicka=async()=>{
   if(!INSAMLING||skickar||!st.ko.length)return;
+  if(!st.namnOk){for(const id of st.ko)visaS(id,'Väntar på ditt namn. Skriv det högst upp på sidan och tryck OK.');return}
   skickar=true;
   try{
    for(const id of [...st.ko]){
@@ -655,12 +662,24 @@ footer{padding:24px max(5vw,16px) 40px;color:var(--mute);font-size:14px;max-widt
      st.ko=st.ko.filter(x=>x!==id);
      if(!st.skickat.includes(id))st.skickat.push(id);
      save();
-     visaS(id,p.svar.length?'Skickat till läraren ✓'+(p.namn?'':' Skriv gärna namn eller grupp högst upp på sidan.'):'');
+     visaS(id,p.svar.length?'Skickat till läraren ✓':'');ritaNamn();
     }catch(e){visaS(id,'Inte skickat än. Sidan försöker igen när du har nät.');break}
    }
   }finally{skickar=false}
  };
  const koa=id=>{if(!INSAMLING)return;if(!st.ko.includes(id))st.ko.push(id);save();skicka()};
+ // Namn: bekräftas med OK och kan inte ändras när svar har skickats.
+ const namnRad=document.querySelector('.namnrad'),namnKlar=document.getElementById('namnklar'),namnVisa=document.getElementById('namnvisa'),namnAndra=document.getElementById('namnandra'),namnHint=document.getElementById('namnhint');
+ const ritaNamn=()=>{namnRad.hidden=!!st.namnOk;namnKlar.hidden=!st.namnOk;namnVisa.textContent=st.name||'';namnAndra.hidden=st.skickat.length>0};
+ const bekrafta=()=>{
+  const v=namn.value.trim();
+  if(!v){namnHint.textContent='Skriv ditt namn eller gruppens namn först.';namn.focus();return}
+  st.name=v;st.namnOk=true;save();namnHint.textContent='';ritaNamn();skicka();
+ };
+ document.getElementById('namnok').addEventListener('click',bekrafta);
+ namn.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();bekrafta()}});
+ namnAndra.addEventListener('click',()=>{st.namnOk=false;save();namn.value=st.name||'';ritaNamn();namn.focus()});
+ ritaNamn();
  if(INSAMLING){
   document.getElementById('svarinfo').textContent='Svaren skickas till läraren när du trycker på ”Markera stationen som klar”. Ändrar du ett svar efteråt skickas det igen. Du kan också kopiera dina svar och spara dem själv.';
   for(const id of st.done)if(st.skickat.includes(id)&&!st.ko.includes(id))visaS(id,'Skickat till läraren ✓');
@@ -678,14 +697,13 @@ footer{padding:24px max(5vw,16px) 40px;color:var(--mute);font-size:14px;max-widt
  };
  namn.value=st.name||'';
  namn.addEventListener('input',()=>{st.name=namn.value;save()});
- namn.addEventListener('change',()=>{for(const id of ids)if(done.has(id))koa(id)});
  for(const t of tas){t.value=st.a[t.id]||'';t.addEventListener('input',()=>{st.a[t.id]=t.value;save();count()});t.addEventListener('change',()=>{const id=t.id.split('q')[0];if(done.has(id))koa(id)})}
  for(const btn of document.querySelectorAll('button.done'))btn.addEventListener('click',()=>{
   const s=btn.dataset.s;done.has(s)?done.delete(s):done.add(s);st.done=[...done];save();paint();
   if(done.has(s))koa(s);else visaS(s,'');
  });
  const text=()=>{
-  const out=['Romantiken på Nationalmuseum – svar','Namn: '+(namn.value.trim()||'(inget namn)'),''];
+  const out=['Romantiken på Nationalmuseum – svar','Namn: '+((st.name||'').trim()||'(inget namn)'),''];
   for(const id of ids){
    const sec=document.getElementById(id),rows=[];
    for(const li of sec.querySelectorAll('ol.q li')){
@@ -704,9 +722,9 @@ footer{padding:24px max(5vw,16px) 40px;color:var(--mute);font-size:14px;max-widt
  });
  const rensa=document.getElementById('rensa');
  rensa.addEventListener('click',()=>{
-  if(!armed){armed=true;rensa.textContent='Säker? Tryck igen';status.textContent='Alla svar och avbockningar raderas.';setTimeout(()=>{armed=false;rensa.textContent='Rensa alla svar'},4000);return}
+  if(!armed){armed=true;rensa.textContent='Säker? Tryck igen';status.textContent='Alla svar, avbockningar och namnet raderas.';setTimeout(()=>{armed=false;rensa.textContent='Rensa alla svar'},4000);return}
   armed=false;rensa.textContent='Rensa alla svar';
-  for(const t of tas)t.value='';st.a={};done.clear();st.done=[];st.ko=[];st.skickat=[];st.enhet=nyEnhet();for(const k in stat)stat[k].textContent='';save();paint();count();manual.style.display='none';status.textContent='Svaren är rensade.';
+  for(const t of tas)t.value='';st.a={};done.clear();st.done=[];st.ko=[];st.skickat=[];st.enhet=nyEnhet();st.name='';st.namnOk=false;namn.value='';for(const k in stat)stat[k].textContent='';save();ritaNamn();paint();count();manual.style.display='none';status.textContent='Svaren är rensade.';
  });
  paint();count();
 }

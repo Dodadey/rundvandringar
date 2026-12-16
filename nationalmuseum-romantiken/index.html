@@ -59,7 +59,7 @@ header p.samla{font-size:15px;font-weight:600;margin-top:10px}
   <div>
    <h1>Romantiken på Nationalmuseum</h1>
    <p>Åtta stationer genom romantikens tankevärld, inför Chopin, Liszt och Wagner. Gå i vilken ordning du vill, lyssna, och svara kort på de frågor du hinner. Du behöver inte hinna alla stationer.</p>
-   <p class="tips">Tryck på <b>⏱ Starta</b> i menyraden när du ställer dig framför ett verk. Efter en minut säger telefonen till. Sedan får du gärna stanna och titta vidare.</p>
+   <p class="tips">Tryck på <b>⏱ Starta</b> i menyraden när du ställer dig framför ett verk. Efter en minut blir knappen blå. Sedan får du gärna stanna och titta vidare.</p>
    <p class="samla" id="samla-info" hidden></p>
    <div class="who"><label for="namn">Namn eller grupp</label><input id="namn" autocomplete="name" placeholder="Till exempel Alva och Sam"></div>
    <div class="prog" aria-live="polite"><span><span id="n">0</span> av 8 stationer klara</span><i><b id="bar"></b></i></div>
@@ -664,22 +664,18 @@ footer{padding:24px max(5vw,16px) 40px;color:var(--mute);font-size:14px;max-widt
 </script>
 <script>
 {
- // Inställningar: hur länge timern räknar till, och tid och plats för återsamlingen.
+ // Timern: hur många sekunder den räknar innan den säger till.
  const MAL_SEK=60;
- const SAMLING={fran:new Date(2026,11,17,14,55),till:new Date(2026,11,17,15,30),dag:'torsdag 17 december',tid:'15.00',plats:'trapphallen'};
+ // Återsamlingen: grundvärden. Sidan hämtar också samling.json varje minut,
+ // så tid och plats kan ändras under besöket utan att röra den här filen.
+ const GRUND={datum:'2026-12-17',tid:'15:00',plats:'trapphallen',varna_minuter_fore:5};
  // Lägg till ?test i adressen för att prova: timern säger till efter 5 s och larmet kommer efter 8 s.
  const TEST=new URLSearchParams(location.search).has('test');
- const MAL=TEST?5:MAL_SEK;
- if(TEST){SAMLING.fran=new Date(Date.now()+8000);SAMLING.till=new Date(Date.now()+300000)}
- const TK='nm-romantik-timer',SK='nm-romantik-samling';
+ const MAL=TEST?5:MAL_SEK,testStart=Date.now()+8000;
+ const TK='nm-romantik-timer',SK='nm-romantik-samling',IK='nm-romantik-samlingsinfo';
  const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
  const put=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
  const vib=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
- // Ljud låses upp vid första tryck på sidan (krav i mobilwebbläsare).
- let ac=null;
- const unlock=()=>{if(ac)return;try{ac=new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();g.gain.value=0;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.05)}catch(e){ac=null}};
- addEventListener('pointerdown',unlock,true);addEventListener('keydown',unlock,true);
- const pling=(toner,vol)=>{if(!ac)return;try{ac.resume();const t=ac.currentTime;toner.forEach((hz,i)=>{const o=ac.createOscillator(),g=ac.createGain(),s=t+i*.22;o.type='sine';o.frequency.value=hz;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(vol,s+.02);g.gain.exponentialRampToValueAtTime(.0001,s+.9);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+1)})}catch(e){}};
  // Håller skärmen tänd medan timern går, där webbläsaren tillåter det.
  let wl=null;
  const vaken=async on=>{try{if(on&&!wl&&navigator.wakeLock){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}else if(!on&&wl){const w=wl;wl=null;await w.release()}}catch(e){}};
@@ -696,7 +692,7 @@ footer{padding:24px max(5vw,16px) 40px;color:var(--mute);font-size:14px;max-widt
  const ritaT=()=>{
   if(!tm){btn.textContent='⏱ Starta';btn.classList.remove('klar');btn.style.setProperty('--p','0%');btn.setAttribute('aria-label','Starta timern när du ställer dig framför ett verk');return}
   const s=Math.max(0,Math.floor((Date.now()-tm.t0)/1000));
-  if(s>=MAL&&!tm.sagt){tm.sagt=true;put(TK,tm);vib([200,120,200]);pling([659,880],.07);visa(malTxt+'! Nu har du kommit in i verket. Titta gärna vidare så länge du vill.',9000)}
+  if(s>=MAL&&!tm.sagt){tm.sagt=true;put(TK,tm);vib([200,120,200]);visa(malTxt+'! Nu har du kommit in i verket. Titta gärna vidare så länge du vill.',9000)}
   btn.textContent=(s>=MAL?'✓ ':'⏱ ')+mmss(s);
   btn.classList.toggle('klar',s>=MAL);
   btn.style.setProperty('--p',Math.min(100,s/MAL*100)+'%');
@@ -708,21 +704,44 @@ footer{padding:24px max(5vw,16px) 40px;color:var(--mute);font-size:14px;max-widt
  });
 
  // Återsamling
- const info=document.getElementById('samla-info'),ban=document.getElementById('samling');
- info.textContent='Återsamling '+SAMLING.dag+' kl. '+SAMLING.tid+' i '+SAMLING.plats+'.';info.hidden=false;
- document.getElementById('samling-txt').textContent='Vi återsamlas i '+SAMLING.plats+' kl. '+SAMLING.tid+'.';
- let larmat=false;
- document.getElementById('samling-ok').addEventListener('click',()=>{ban.hidden=true;if(!TEST)put(SK,SAMLING.fran.getTime())});
+ const info=document.getElementById('samla-info'),ban=document.getElementById('samling'),txt=document.getElementById('samling-txt');
+ const DAGAR=['söndag','måndag','tisdag','onsdag','torsdag','fredag','lördag'],MAN=['januari','februari','mars','april','maj','juni','juli','augusti','september','oktober','november','december'];
+ const rensa=o=>{
+  if(!o||typeof o!=='object')return null;
+  const r={datum:String(o.datum||'').trim(),tid:String(o.tid||'').trim().replace('.',':'),plats:String(o.plats||'').trim(),varna_minuter_fore:Number.isFinite(+o.varna_minuter_fore)?Math.min(60,Math.max(0,+o.varna_minuter_fore)):5};
+  return /^\d{4}-\d{2}-\d{2}$/.test(r.datum)&&/^\d{1,2}:\d{2}$/.test(r.tid)&&r.plats?r:null;
+ };
+ let S=rensa(get(IK))||GRUND,fran=0,till=0,larmat=false;
+ const visaTid=()=>S.tid.replace(':','.');
+ const berakna=()=>{
+  const[y,m,d]=S.datum.split('-').map(Number),[h,mi]=S.tid.split(':').map(Number),t=new Date(y,m-1,d,h,mi);
+  fran=TEST?testStart:t.getTime()-S.varna_minuter_fore*60000;
+  till=TEST?testStart+300000:t.getTime()+30*60000;
+  info.textContent='Återsamling '+DAGAR[t.getDay()]+' '+d+' '+MAN[m-1]+' kl. '+visaTid()+' i '+S.plats+'.';info.hidden=false;
+  txt.textContent='Vi återsamlas i '+S.plats+' kl. '+visaTid()+'.';
+ };
+ document.getElementById('samling-ok').addEventListener('click',()=>{ban.hidden=true;if(!TEST)put(SK,fran)});
  const kollaS=()=>{
-  const n=Date.now(),inom=n>=SAMLING.fran.getTime()&&n<SAMLING.till.getTime();
-  if(inom&&!larmat&&get(SK)!==SAMLING.fran.getTime()){larmat=true;ban.hidden=false;vib([400,200,400,200,400]);pling([523,659,784],.1)}
-  if(!inom&&n>=SAMLING.till.getTime())ban.hidden=true;
+  const n=Date.now(),inom=n>=fran&&n<till;
+  if(inom&&!larmat&&get(SK)!==fran){larmat=true;ban.hidden=false;vib([400,200,400,200,400])}
+  if(!inom&&!ban.hidden){ban.hidden=true;larmat=false}
+ };
+ const hamta=async()=>{
+  if(TEST)return;
+  try{
+   const r=await fetch('samling.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
+   const ny=rensa(await r.json());
+   if(!ny||JSON.stringify(ny)===JSON.stringify(S))return;
+   S=ny;put(IK,S);larmat=false;berakna();kollaS();
+   vib([200,100,200]);visa('Ändrad återsamling: kl. '+visaTid()+' i '+S.plats+'.',15000);
+  }catch(e){}
  };
 
  const tick=()=>{if(tm)ritaT();kollaS()};
- ritaT();if(tm)vaken(true);
+ berakna();ritaT();if(tm)vaken(true);
  tick();setInterval(tick,1000);
- document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){tick();if(tm)vaken(true)}});
+ hamta();setInterval(hamta,60000);
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){tick();hamta();if(tm)vaken(true)}});
 }
 </script>
 </body>

@@ -88,17 +88,36 @@ function byggDokument_(tur, titel) {
 
   const body = dok.getBody();
   body.clear();
-  body.getParagraphs()[0].setText(titel + ' – svar').setHeading(DocumentApp.ParagraphHeading.TITLE);
+  const forsta = body.getParagraphs()[0];
+  forsta.setText(titel + ' – svar');
+  forsta.setHeading(DocumentApp.ParagraphHeading.TITLE);
   const tz = Session.getScriptTimeZone();
-  body.appendParagraph('Uppdaterat ' + Utilities.formatDate(new Date(), tz, 'd MMM yyyy HH:mm') + ' · ' +
-    new Set(rader.map(r => r[2])).size + ' telefoner · ' + rader.length + ' svar').setItalic(true);
+  const info = body.appendParagraph('Uppdaterat ' + Utilities.formatDate(new Date(), tz, 'd MMM yyyy HH:mm') + ' · ' +
+    new Set(rader.map(r => r[2])).size + ' telefoner · ' + rader.length + ' svar');
+  info.setHeading(DocumentApp.ParagraphHeading.NORMAL);
+  info.editAsText().setItalic(true);
 
   let st = null, fr = null;
   rader.forEach(r => {
-    if (r[4] !== st) { st = r[4]; fr = null; body.appendParagraph(st).setHeading(DocumentApp.ParagraphHeading.HEADING1).setItalic(false); }
-    if (r[7] !== fr) { fr = r[7]; body.appendParagraph(fr).setHeading(DocumentApp.ParagraphHeading.HEADING2).setItalic(false); }
-    const p = body.appendParagraph(r[3] + ': ' + r[8]).setHeading(DocumentApp.ParagraphHeading.NORMAL).setItalic(false);
-    p.editAsText().setBold(false).setBold(0, String(r[3]).length, true);
+    if (r[4] !== st) {
+      st = r[4]; fr = null;
+      const h = body.appendParagraph(String(st));
+      h.setHeading(DocumentApp.ParagraphHeading.HEADING1);
+      h.editAsText().setItalic(false);
+    }
+    if (r[7] !== fr) {
+      fr = r[7];
+      const h = body.appendParagraph(String(fr));
+      h.setHeading(DocumentApp.ParagraphHeading.HEADING2);
+      h.editAsText().setItalic(false);
+    }
+    const namn = String(r[3]);
+    const p = body.appendParagraph(namn + ': ' + r[8]);
+    p.setHeading(DocumentApp.ParagraphHeading.NORMAL);
+    const t = p.editAsText();
+    t.setItalic(false);
+    t.setBold(false);
+    t.setBold(0, namn.length, true);
   });
   dok.saveAndClose();
   return 'https://docs.google.com/document/d/' + dok.getId();

@@ -210,6 +210,8 @@ ul.more a{display:inline-flex;align-items:center;min-height:44px;padding:6px 14p
 button{font:600 15px Inter,system-ui,sans-serif;cursor:pointer}
 button.done{margin-top:24px;min-height:48px;padding:0 20px;border-radius:999px;border:2px solid var(--num);background:transparent;color:var(--ink)}
 button.done[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+p.sent{margin:8px 0 0;font-size:14px;color:var(--mute)}
+p.sent:empty{display:none}
 @media(max-width:760px){.stop .wrap{grid-template-columns:1fr}.side{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}.num{font-size:64px}}
 </style>
 
@@ -233,7 +235,7 @@ button.done[aria-pressed=true]{background:var(--acc);border-color:var(--acc);col
    <ol class="q">
     <li><label for="s1q1">Beskriv känslan i tavlan med tre ord.</label><textarea id="s1q1" rows="2"></textarea></li>
     <li><label for="s1q2">Var finns människorna i bilden, och hur stora är de?</label><textarea id="s1q2" rows="2"></textarea></li>
-    <li><label for="s1q3">Lyssna på uvertyren till Den flygande holländaren. Vad i musiken låter mest som storm?</label><textarea id="s1q3" rows="2"></textarea></li>
+    <li><label for="s1q3">Lyssna på uvertyren till Den flygande holländaren. Hur föreställer du dig vädret när du hör musiken?</label><textarea id="s1q3" rows="2"></textarea></li>
    </ol>
    <h4>Fördjupning</h4>
    <ul class="more">
@@ -267,8 +269,8 @@ button.done[aria-pressed=true]{background:var(--acc);border-color:var(--acc);col
    <h4>Frågor</h4>
    <ol class="q">
     <li><label for="s2q1">Nämn en sak i Amalfi-bilden som gör att man vill åka dit.</label><textarea id="s2q1" rows="2"></textarea></li>
-    <li><label for="s2q2">Lyssna på Italienska symfonin. Låter den glad eller vemodig? Svara med en mening.</label><textarea id="s2q2" rows="2"></textarea></li>
-    <li><label for="s2q3">Varför tror du att Fanny Hensels sång gavs ut under broderns namn?</label><textarea id="s2q3" rows="2"></textarea></li>
+    <li><label for="s2q2">Lyssna på Italienska symfonin. Vilket känsloläge hör du i musiken?</label><textarea id="s2q2" rows="2"></textarea></li>
+    <li><label for="s2q3">Var i världen har kvinnor i dag ungefär samma villkor som Fanny Hensel hade?</label><textarea id="s2q3" rows="2"></textarea></li>
    </ol>
    <h4>Fördjupning</h4>
    <ul class="more">
@@ -303,7 +305,7 @@ button.done[aria-pressed=true]{background:var(--acc);border-color:var(--acc);col
    <ol class="q">
     <li><label for="s3q1">Vilket ord passar bäst på hur Courbet vill bli sedd: geni, rebell, drömmare eller något annat?</label><textarea id="s3q1" rows="2"></textarea></li>
     <li><label for="s3q2">Var kommer ljuset ifrån i tavlan, och vad lyser det upp?</label><textarea id="s3q2" rows="2"></textarea></li>
-    <li><label for="s3q3">Lyssna på Liszt och Chopin. Vem av dem liknar Courbet mest här? Motivera kort.</label><textarea id="s3q3" rows="2"></textarea></li>
+    <li><label for="s3q3">Lyssna på Chopin och Liszt. Vilket stycke speglar konstverket bäst, och varför?</label><textarea id="s3q3" rows="2"></textarea></li>
    </ol>
    <h4>Fördjupning</h4>
    <ul class="more">
@@ -373,7 +375,7 @@ button.done[aria-pressed=true]{background:var(--acc);border-color:var(--acc);col
    <h4>Frågor</h4>
    <ol class="q">
     <li><label for="s5q1">Vilka varelser ser du i Älvalek, och vad gör de?</label><textarea id="s5q1" rows="2"></textarea></li>
-    <li><label for="s5q2">Lyssna på Gudarnas intåg i Valhall. Var i musiken hör du åskan eller hammaren?</label><textarea id="s5q2" rows="2"></textarea></li>
+    <li><label for="s5q2">Lyssna på Gudarnas intåg i Valhall. Hur är Tor representerad i musiken?</label><textarea id="s5q2" rows="2"></textarea></li>
     <li><label for="s5q3">Kan ett konstverk bära ansvar för hur det används senare? Svara ja eller nej och motivera med en mening.</label><textarea id="s5q3" rows="2"></textarea></li>
    </ol>
    <h4>Fördjupning</h4>
@@ -507,7 +509,7 @@ button.done[aria-pressed=true]{background:var(--acc);border-color:var(--acc);col
 <section class="band" id="svar">
  <div class="wrap">
   <h2>Lämna in dina svar</h2>
-  <p>Svaren sparas i telefonen medan du går runt. När du är klar kopierar du dem och klistrar in dem där din lärare har bett dig lämna in. Bara frågor du har svarat på kommer med.</p>
+  <p id="svarinfo">Svaren sparas i telefonen medan du går runt. När du är klar kopierar du dem och klistrar in dem där din lärare har bett dig lämna in. Bara frågor du har svarat på kommer med.</p>
   <p>Du har svarat på <b id="antal">0</b> frågor.</p>
   <div class="acts">
    <button id="kopiera" type="button">Kopiera mina svar</button>
@@ -621,6 +623,51 @@ footer{padding:24px max(5vw,16px) 40px;color:var(--mute);font-size:14px;max-widt
  const namn=document.getElementById('namn'),antal=document.getElementById('antal'),status=document.getElementById('status'),manual=document.getElementById('manual');
  const tas=[...document.querySelectorAll('ol.q textarea')];
  const done=new Set(st.done);
+ // Insamling: adressen till lärarens Google Apps Script-webbapp (se apps-script/ i repot).
+ // Lämnas den tom skickas inga svar, och eleverna kopierar dem i stället.
+ const INSAMLING='';
+ const TUR='nm-romantik',TITEL='Romantiken på Nationalmuseum';
+ const nyEnhet=()=>'t-'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+ if(!st.enhet)st.enhet=nyEnhet();
+ if(!Array.isArray(st.ko))st.ko=[];
+ if(!Array.isArray(st.skickat))st.skickat=[];
+ save();
+ const stat={};
+ for(const btn of document.querySelectorAll('button.done')){const p=document.createElement('p');p.className='sent';p.setAttribute('aria-live','polite');btn.after(p);stat[btn.dataset.s]=p}
+ const visaS=(id,t)=>{if(stat[id])stat[id].textContent=t};
+ const paket=id=>{
+  const sec=document.getElementById(id),svar=[];
+  [...sec.querySelectorAll('ol.q li')].forEach((li,i)=>{const t=(st.a[li.querySelector('textarea').id]||'').trim();if(t)svar.push({nr:i+1,fraga:li.querySelector('label').textContent.trim(),text:t})});
+  return{tur:TUR,titel:TITEL,enhet:st.enhet,namn:namn.value.trim(),station:sec.querySelector('.num').textContent.trim()+' · '+sec.querySelector('h2').textContent.trim(),nr:ids.indexOf(id)+1,svar};
+ };
+ let skickar=false;
+ const skicka=async()=>{
+  if(!INSAMLING||skickar||!st.ko.length)return;
+  skickar=true;
+  try{
+   for(const id of [...st.ko]){
+    const p=paket(id);
+    visaS(id,'Skickar till läraren …');
+    try{
+     const r=await fetch(INSAMLING,{method:'POST',body:JSON.stringify(p)});
+     const j=await r.json();
+     if(!j||!j.ok)throw new Error('ej ok');
+     st.ko=st.ko.filter(x=>x!==id);
+     if(!st.skickat.includes(id))st.skickat.push(id);
+     save();
+     visaS(id,p.svar.length?'Skickat till läraren ✓'+(p.namn?'':' Skriv gärna namn eller grupp högst upp på sidan.'):'');
+    }catch(e){visaS(id,'Inte skickat än. Sidan försöker igen när du har nät.');break}
+   }
+  }finally{skickar=false}
+ };
+ const koa=id=>{if(!INSAMLING)return;if(!st.ko.includes(id))st.ko.push(id);save();skicka()};
+ if(INSAMLING){
+  document.getElementById('svarinfo').textContent='Svaren skickas till läraren när du trycker på ”Markera stationen som klar”. Ändrar du ett svar efteråt skickas det igen. Du kan också kopiera dina svar och spara dem själv.';
+  for(const id of st.done)if(st.skickat.includes(id)&&!st.ko.includes(id))visaS(id,'Skickat till läraren ✓');
+  setInterval(skicka,30000);addEventListener('online',skicka);
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')skicka()});
+  skicka();
+ }
  const count=()=>{antal.textContent=tas.filter(t=>t.value.trim()).length};
  const paint=()=>{
   for(const btn of document.querySelectorAll('button.done')){const on=done.has(btn.dataset.s);btn.setAttribute('aria-pressed',on);btn.textContent=on?'Klar ✓':'Markera stationen som klar'}
@@ -631,9 +678,11 @@ footer{padding:24px max(5vw,16px) 40px;color:var(--mute);font-size:14px;max-widt
  };
  namn.value=st.name||'';
  namn.addEventListener('input',()=>{st.name=namn.value;save()});
- for(const t of tas){t.value=st.a[t.id]||'';t.addEventListener('input',()=>{st.a[t.id]=t.value;save();count()})}
+ namn.addEventListener('change',()=>{for(const id of ids)if(done.has(id))koa(id)});
+ for(const t of tas){t.value=st.a[t.id]||'';t.addEventListener('input',()=>{st.a[t.id]=t.value;save();count()});t.addEventListener('change',()=>{const id=t.id.split('q')[0];if(done.has(id))koa(id)})}
  for(const btn of document.querySelectorAll('button.done'))btn.addEventListener('click',()=>{
   const s=btn.dataset.s;done.has(s)?done.delete(s):done.add(s);st.done=[...done];save();paint();
+  if(done.has(s))koa(s);else visaS(s,'');
  });
  const text=()=>{
   const out=['Romantiken på Nationalmuseum – svar','Namn: '+(namn.value.trim()||'(inget namn)'),''];
@@ -657,7 +706,7 @@ footer{padding:24px max(5vw,16px) 40px;color:var(--mute);font-size:14px;max-widt
  rensa.addEventListener('click',()=>{
   if(!armed){armed=true;rensa.textContent='Säker? Tryck igen';status.textContent='Alla svar och avbockningar raderas.';setTimeout(()=>{armed=false;rensa.textContent='Rensa alla svar'},4000);return}
   armed=false;rensa.textContent='Rensa alla svar';
-  for(const t of tas)t.value='';st.a={};done.clear();st.done=[];save();paint();count();manual.style.display='none';status.textContent='Svaren är rensade.';
+  for(const t of tas)t.value='';st.a={};done.clear();st.done=[];st.ko=[];st.skickat=[];st.enhet=nyEnhet();for(const k in stat)stat[k].textContent='';save();paint();count();manual.style.display='none';status.textContent='Svaren är rensade.';
  });
  paint();count();
 }

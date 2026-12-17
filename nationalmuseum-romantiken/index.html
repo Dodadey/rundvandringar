@@ -97,10 +97,10 @@ nav.route a.ok b{background:var(--acc);color:var(--bg)}
   <a href="#karta"><b>⌖</b>Karta</a>
   <a href="#s1" data-s="s1"><b>1</b>Det sublima</a>
   <a href="#s2" data-s="s2"><b>2</b>Längtan söderut</a>
-  <a href="#s3" data-s="s3"><b>3</b>Geniet</a>
+  <a href="#s3" data-s="s3"><b>3</b>Exil</a>
   <a href="#s4" data-s="s4"><b>4</b>Musiken</a>
   <a href="#s5" data-s="s5"><b>5</b>Myt och nation</a>
-  <a href="#s6" data-s="s6"><b>6</b>Näcken</a>
+  <a href="#s6" data-s="s6"><b>6</b>Förtrollningen</a>
   <a href="#s7" data-s="s7"><b>7</b>Historien som myt</a>
   <a href="#s8" data-s="s8"><b>8</b>Den nya tiden</a>
   <a href="#svar"><b>✎</b>Lämna in</a>
@@ -126,11 +126,12 @@ nav.route a.ok b{background:var(--acc);color:var(--bg)}
  <div class="wrap">
   <div>
    <h2>Hitta stationerna</h2>
-   <p>Alla stationer finns på mellanplanet, våning 4. Tryck på en siffra på kartan för att gå till stationen.</p>
+   <p>Station 1–4 och 6–8 finns på mellanplanet, våning 4. Station 5 finns i Skulpturgården, ljusgården med glastak i museets norra del. Tryck på en siffra på kartan för att gå till stationen.</p>
    <ul class="where">
-    <li><b>Sal 24 och 26</b><span>1800–1870. Station 1, 2, 3 och 5. Leta i båda salarna.</span></li>
-    <li><b>Sal 28</b><span>1870–1910. Station 4, 6 och 8, och vasen i station 5.</span></li>
+    <li><b>Sal 24</b><span>1800–1870. Station 1, 2 och 3.</span></li>
+    <li><b>Sal 28</b><span>1870–1910. Station 4, 6 och 8.</span></li>
     <li><b>Sal 29</b><span>Sekelskiftet 1900, Pelarsalen. Station 7.</span></li>
+    <li><b>Skulptur&shy;gården</b><span>Ljusgården med glastak. Station 5.</span></li>
    </ul>
    <p style="font-size:14px;color:var(--mute)">Karta: Nationalmuseum. Museets egen översikt: <a href="https://www.nationalmuseum.se/besök-museet/bra-att-veta-inför-ditt-besök/vad-finns-att-se-i-museets-alla-salar">vad som hänger i varje sal</a>.</p>
   </div>
@@ -139,15 +140,12 @@ nav.route a.ok b{background:var(--acc);color:var(--bg)}
    <svg viewBox="0 0 760 840" aria-label="Stationer på kartan">
     <g fill="#6b1d26" opacity=".22">
      <rect x="302" y="612" width="328" height="196"/>
-     <rect x="572" y="422" width="156" height="108"/>
      <rect x="306" y="142" width="324" height="194"/>
      <polygon points="52,336 52,142 75,142 75,85 130,32 215,32 270,85 270,140 302,140 302,336"/>
     </g>
-    <a href="#s1"><circle cx="384" cy="770" r="24" fill="#6b1d26"/><text x="384" y="771" text-anchor="middle" dominant-baseline="central">1</text></a>
-    <a href="#s2"><circle cx="438" cy="770" r="24" fill="#6b1d26"/><text x="438" y="771" text-anchor="middle" dominant-baseline="central">2</text></a>
-    <a href="#s3"><circle cx="492" cy="770" r="24" fill="#6b1d26"/><text x="492" y="771" text-anchor="middle" dominant-baseline="central">3</text></a>
-    <a href="#s5"><circle cx="546" cy="770" r="24" fill="#6b1d26"/><text x="546" y="771" text-anchor="middle" dominant-baseline="central">5</text></a>
-    <a href="#s1"><rect x="588" y="490" width="120" height="34" rx="17" fill="#6b1d26"/><text x="648" y="508" text-anchor="middle" dominant-baseline="central">1–3, 5</text></a>
+    <a href="#s1"><circle cx="412" cy="770" r="24" fill="#6b1d26"/><text x="412" y="771" text-anchor="middle" dominant-baseline="central">1</text></a>
+    <a href="#s2"><circle cx="466" cy="770" r="24" fill="#6b1d26"/><text x="466" y="771" text-anchor="middle" dominant-baseline="central">2</text></a>
+    <a href="#s3"><circle cx="520" cy="770" r="24" fill="#6b1d26"/><text x="520" y="771" text-anchor="middle" dominant-baseline="central">3</text></a>
     <a href="#s4"><circle cx="384" cy="290" r="26" fill="#6b1d26"/><text x="384" y="291" text-anchor="middle" dominant-baseline="central">4</text></a>
     <a href="#s6"><circle cx="468" cy="290" r="26" fill="#6b1d26"/><text x="468" y="291" text-anchor="middle" dominant-baseline="central">6</text></a>
     <a href="#s8"><circle cx="552" cy="290" r="26" fill="#6b1d26"/><text x="552" y="291" text-anchor="middle" dominant-baseline="central">8</text></a>
@@ -194,7 +192,7 @@ p.sent:empty{display:none}
 
 <section class="stop band" id="s1">
  <div class="wrap">
-  <div class="side"><div class="num">1</div><div><h2>Det sublima</h2><span class="sal">Sal 24 eller 26</span></div></div>
+  <div class="side"><div class="num">1</div><div><h2>Det sublima</h2><span class="sal">Sal 24</span></div></div>
   <div>
    <p class="lead">Romantiken sökte naturen som skrämmer och lockar på samma gång. I det sublima blir människan liten.</p>
    <div class="work">
@@ -228,13 +226,13 @@ p.sent:empty{display:none}
 
 <section class="stop band" id="s2">
  <div class="wrap">
-  <div class="side"><div class="num">2</div><div><h2>Längtan söderut</h2><span class="sal">Sal 24 eller 26</span></div></div>
+  <div class="side"><div class="num">2</div><div><h2>Längtan söderut</h2><span class="sal">Sal 24</span></div></div>
   <div>
    <p class="lead">Längtan, <i>Sehnsucht</i>, är romantikens grundkänsla. Italien var det stora längtanslandet.</p>
    <div class="work">
-    <h3>Utsikt mot Amalfi från Grotta dei Cappuccini</h3>
-    <p class="by">Carl Morgenstern, ca 1834–37</p>
-    <p>Målad under Morgensterns år i Italien. Leta också upp Amalia Lindegrens <i>Italiensk kvinna med barn</i>.</p>
+    <h3>Utsikt vid Cività Castellana</h3>
+    <p class="by">Gustaf Wilhelm Palm, 1846</p>
+    <p>Palm målade den under sina år i Italien. Cività Castellana norr om Rom var ett av de motiv som konstnärer från hela Europa sökte upp. I samma sal hänger Camille Corots <i>Röda klippor vid Cività Castellana</i> från 1825, samma trakt sedd av en fransman, och Johan Christian Dahls <i>Utsikt mot Vesuvius från Villa Quisisana</i> från 1820.</p>
    </div>
    <div class="link"><h4>Koppling till musiken</h4><p>Liszts <i>Sposalizio</i> bygger på Rafaels målning av Marias trolovning i Milano: musik skriven om en tavla. Fanny Hensels sång <i>Italien</i> trycktes under broderns namn. När drottning Victoria sjöng den för Felix 1842 fick han erkänna att systern hade skrivit den.</p></div>
    <h4>Lyssna</h4>
@@ -245,12 +243,13 @@ p.sent:empty{display:none}
    </ul>
    <h4>Frågor</h4>
    <ol class="q">
-    <li><label for="s2q1">Nämn en sak i Amalfi-bilden som gör att man vill åka dit.</label><textarea id="s2q1" rows="2"></textarea></li>
+    <li><label for="s2q1">Nämn en sak i Palms bild som gör att man vill åka dit.</label><textarea id="s2q1" rows="2"></textarea></li>
     <li><label for="s2q2">Lyssna på Italienska symfonin. Vilket känsloläge hör du i musiken?</label><textarea id="s2q2" rows="2"></textarea></li>
     <li><label for="s2q3">Var i världen har kvinnor i dag ungefär samma villkor som Fanny Hensel hade?</label><textarea id="s2q3" rows="2"></textarea></li>
    </ol>
    <h4>Fördjupning</h4>
    <ul class="more">
+    <li><a href="https://collection.nationalmuseum.se/sv/collection/item/18527/">Om målningen (Nationalmuseum)</a></li>
     <li><a href="https://www.nationalmuseum.se/en/webtour/tidslinjen-1800-1870">Tidslinjen 1800–1870 (Nationalmuseum)</a></li>
     <li><a href="https://en.wikipedia.org/wiki/Sehnsucht">Sehnsucht (Wikipedia, eng)</a></li>
     <li><a href="https://en.wikipedia.org/wiki/Symphony_No._4_(Mendelssohn)">Italienska symfonin (Wikipedia, eng)</a></li>
@@ -264,15 +263,15 @@ p.sent:empty{display:none}
 
 <section class="stop band" id="s3">
  <div class="wrap">
-  <div class="side"><div class="num">3</div><div><h2>Geniet och revolutionen</h2><span class="sal">Sal 24 eller 26</span></div></div>
+  <div class="side"><div class="num">3</div><div><h2>Revolution och exil</h2><span class="sal">Sal 24</span></div></div>
   <div>
-   <p class="lead">Courbet målade sig själv som cellist 1847, i samma Paris där Chopin och Liszt var tidens stjärnor.</p>
+   <p class="lead">Revolutionerna 1848 drev många människor på flykt, konstnärer också. Chopin levde redan i exil i Paris, och Wagner fick fly från Dresden 1849.</p>
    <div class="work">
-    <h3>Violoncellisten (självporträtt)</h3>
-    <p class="by">Gustave Courbet, 1847</p>
-    <p>Den visades på Parissalongen 1848, där kritikerna jämförde ljusdunklet med Rembrandts självporträtt. Courbet spelade själv fiol och skrev egna sånger.</p>
+    <h3>Emigranterna</h3>
+    <p class="by">Honoré Daumier, relief i brons, modellerad 1850–52</p>
+    <p>Daumier återkom under många år till människor på flykt: ett tåg av figurer i rörelse, nästan utan ansikten. Motivet har kopplats till deportationerna efter revolutionen 1848, men exakt vilken händelse han syftar på vet man inte. Bronset göts först efter hans död.</p>
    </div>
-   <div class="link"><h4>Koppling till musiken</h4><p>Chopins cellosonat uruppfördes, utan första satsen, på hans sista Pariskonsert i februari 1848. Liszt avslutade sin turnékarriär som virtuos 1847. Året därpå svepte revolutionerna över Europa, och Wagner deltog själv i majupproret i Dresden 1849 och fick fly landet.</p></div>
+   <div class="link"><h4>Koppling till musiken</h4><p>Chopin lämnade Polen 1830 och kom aldrig tillbaka sedan upproret i Warszawa slagits ner. Hans cellosonat uruppfördes, utan första satsen, på hans sista Pariskonsert i februari 1848, några veckor före revolutionen i Paris. Liszts ungerska rapsodier bygger på melodier som han uppfattade som ungersk folkmusik, och 1848 gjorde ungrarna uppror mot Österrike.</p></div>
    <h4>Lyssna</h4>
    <ul class="listen">
     <li data-q="Chopin Cello Sonata Op. 65 Largo"><span>Chopin – Cellosonat g-moll op. 65, III. Largo</span></li>
@@ -280,14 +279,14 @@ p.sent:empty{display:none}
    </ul>
    <h4>Frågor</h4>
    <ol class="q">
-    <li><label for="s3q1">Vilket ord passar bäst på hur Courbet vill bli sedd: geni, rebell, drömmare eller något annat?</label><textarea id="s3q1" rows="2"></textarea></li>
-    <li><label for="s3q2">Var kommer ljuset ifrån i tavlan, och vad lyser det upp?</label><textarea id="s3q2" rows="2"></textarea></li>
+    <li><label for="s3q1">Beskriv stämningen i reliefen med tre ord.</label><textarea id="s3q1" rows="2"></textarea></li>
+    <li><label for="s3q2">Varför tror du att Daumier inte har gett figurerna några tydliga ansikten?</label><textarea id="s3q2" rows="2"></textarea></li>
     <li><label for="s3q3">Lyssna på Chopin och Liszt. Vilket stycke speglar konstverket bäst, och varför?</label><textarea id="s3q3" rows="2"></textarea></li>
    </ol>
    <h4>Fördjupning</h4>
    <ul class="more">
-    <li><a href="https://collection.nationalmuseum.se/en/collection/item/20159">Om målningen (Nationalmuseum)</a></li>
-    <li><a href="https://en.wikipedia.org/wiki/Gustave_Courbet">Gustave Courbet (Wikipedia, eng)</a></li>
+    <li><a href="https://collection.nationalmuseum.se/sv/collection/item/28252/">Om reliefen (Nationalmuseum)</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Honor%C3%A9_Daumier">Honoré Daumier (Wikipedia, eng)</a></li>
     <li><a href="https://en.wikipedia.org/wiki/Cello_Sonata_(Chopin)">Chopins cellosonat (Wikipedia, eng)</a></li>
     <li><a href="https://en.wikipedia.org/wiki/Hungarian_Rhapsody_No._2">Ungersk rapsodi nr 2 (Wikipedia, eng)</a></li>
     <li><a href="https://en.wikipedia.org/wiki/Revolutions_of_1848">Revolutionerna 1848 (Wikipedia, eng)</a></li>
@@ -334,15 +333,15 @@ p.sent:empty{display:none}
 
 <section class="stop band" id="s5">
  <div class="wrap">
-  <div class="side"><div class="num">5</div><div><h2>Myt och nationalromantik</h2><span class="sal">Sal 24 eller 26, vasen i sal 28</span></div></div>
+  <div class="side"><div class="num">5</div><div><h2>Myt och nationalromantik</h2><span class="sal">Skulpturgården</span></div></div>
   <div>
-   <p class="lead">Nordiska myter och sagor var på modet i Sverige på 1860- och 70-talen, samtidigt som Wagner byggde Nibelungens ring på samma gudavärld.</p>
+   <p class="lead">Nordiska myter och sagor blev på modet i 1800-talets Sverige, samtidigt som Wagner byggde Nibelungens ring på samma gudavärld.</p>
    <div class="work">
-    <h3>Älvalek</h3>
-    <p class="by">August Malmström, 1866</p>
-    <p>Leta också upp Gustavsbergs vas med motiv ur <i>Tors strid med jättarna</i> från 1873. Mårten Eskil Winges målning från 1872 drog stora besöksmassor men ligger i dag i magasin. Den har i modern tid tolkats som nationalistisk, bland annat för hakkorset på Tors bälte, på hans tid en vanlig solsymbol.</p>
+    <h3>Oden, Tor och Balder</h3>
+    <p class="by">Bengt Erland Fogelberg, marmor, 1830 och 1844</p>
+    <p>Fogelberg högg de tre gudarna i sin ateljé i Rom, på beställning av kungen. Tor är 2,8 meter hög och väger över två ton. Balder ser svagare och mer sårbar ut än de andra två, nästan som en nordisk Kristus. I sal 24 står Fogelbergs gipsmodeller till Oden och Balder.</p>
    </div>
-   <div class="link"><h4>Koppling till musiken</h4><p>Ringen uruppfördes i sin helhet i Bayreuth 1876, tre år efter vasen. I finalen av <i>Rhenguldet</i> svingar åskguden Donner, Wagners Tor, sin hammare och framkallar åskan innan gudarna tågar in i Valhall.</p></div>
+   <div class="link"><h4>Koppling till musiken</h4><p>I Wagners <i>Rhenguldet</i> heter Oden Wotan och Tor heter Donner. I finalen svingar Donner sin hammare och framkallar åskan innan gudarna tågar in i Valhall. Valkyriorna är Wotans döttrar. Ringen uruppfördes i sin helhet i Bayreuth 1876. Både Wagners musik och den nordiska gudavärlden har senare använts av nazister och andra extremister.</p></div>
    <h4>Lyssna</h4>
    <ul class="listen">
     <li data-q="Gade Elverskud"><span>Niels W. Gade – <i>Elverskud</i> (1854)</span></li>
@@ -351,16 +350,16 @@ p.sent:empty{display:none}
    </ul>
    <h4>Frågor</h4>
    <ol class="q">
-    <li><label for="s5q1">Vilka varelser ser du i Älvalek, och vad gör de?</label><textarea id="s5q1" rows="2"></textarea></li>
+    <li><label for="s5q1">Vilken av de tre gudarna ser starkast ut, och vilken svagast? Varför?</label><textarea id="s5q1" rows="2"></textarea></li>
     <li><label for="s5q2">Lyssna på Gudarnas intåg i Valhall. Hur är Tor representerad i musiken?</label><textarea id="s5q2" rows="2"></textarea></li>
     <li><label for="s5q3">Kan ett konstverk bära ansvar för hur det används senare? Svara ja eller nej och motivera med en mening.</label><textarea id="s5q3" rows="2"></textarea></li>
    </ol>
    <h4>Fördjupning</h4>
    <ul class="more">
-    <li><a href="https://artsandculture.google.com/asset/dancing-fairies-august-malmström/vwEzlg8fF50zZg">Om Älvalek (Nationalmuseum)</a></li>
-    <li><a href="https://en.wikipedia.org/wiki/Dancing_Fairies">Älvalek (Wikipedia, eng)</a></li>
-    <li><a href="https://collection.nationalmuseum.se/en/collection/item/104793/">Vasen (Nationalmuseum)</a></li>
-    <li><a href="https://en.wikipedia.org/wiki/Thor%27s_Fight_with_the_Giants">Tors strid med jättarna (Wikipedia, eng)</a></li>
+    <li><a href="https://collection.nationalmuseum.se/sv/collection/item/26782/">Tor (Nationalmuseum)</a></li>
+    <li><a href="https://collection.nationalmuseum.se/sv/collection/item/26783/">Balder (Nationalmuseum)</a></li>
+    <li><a href="https://www.nationalmuseum.se/utställningar/skulpturgarden">Skulpturgården (Nationalmuseum)</a></li>
+    <li><a href="https://sv.wikipedia.org/wiki/Bengt_Erland_Fogelberg">Bengt Erland Fogelberg (Wikipedia)</a></li>
     <li><a href="https://en.wikipedia.org/wiki/Elverskud">Elverskud (Wikipedia, eng)</a></li>
     <li><a href="https://en.wikipedia.org/wiki/Das_Rheingold">Rhenguldet (Wikipedia, eng)</a></li>
     <li><a href="https://en.wikipedia.org/wiki/Ride_of_the_Valkyries">Valkyrieritten (Wikipedia, eng)</a></li>
@@ -372,15 +371,15 @@ p.sent:empty{display:none}
 
 <section class="stop band" id="s6">
  <div class="wrap">
-  <div class="side"><div class="num">6</div><div><h2>Den demoniske spelmannen</h2><span class="sal">Sal 28</span></div></div>
+  <div class="side"><div class="num">6</div><div><h2>Förtrollningen</h2><span class="sal">Sal 28</span></div></div>
   <div>
-   <p class="lead">Näcken är folktrons farlige spelman, och 1800-talet gav samma roll åt sina virtuoser.</p>
+   <p class="lead">Kan någon ta makten över den som lyssnar? 1800-talet fascinerades av hypnos, och de stora virtuoserna sades förhäxa sin publik.</p>
    <div class="work">
-    <h3>Näcken</h3>
-    <p class="by">Ernst Josephson, 1882–83</p>
-    <p>Enligt folktron lockar näckens fiolspel ner lyssnarna i vattnet, där de drunknar. Motivet har också lästs som en bild av konstnären som offrar gemenskap för sin konst.</p>
+    <h3>Hypnotisk seans</h3>
+    <p class="by">Richard Bergh, 1887</p>
+    <p>En ung kvinna försätts i trans inför en publik. Hypnos och spiritism var på modet i 1880-talets Europa. Målningen kom till Nationalmuseum 1915, samma år som Bergh blev museets chef.</p>
    </div>
-   <div class="link"><h4>Koppling till musiken</h4><p>Paganini sades ha sålt sin själ till djävulen, och Liszt ville bli pianots Paganini. I Liszts <i>Mefistovals nr 1</i> tar Mefistofeles fiolen på ett bybröllop och förtrollar gästerna.</p></div>
+   <div class="link"><h4>Koppling till musiken</h4><p>Paganini sades ha sålt sin själ till djävulen, och Liszt ville bli pianots Paganini. Heinrich Heine kallade hysterin kring Liszts konserter för Lisztomani. I Liszts <i>Mefistovals nr 1</i> tar Mefistofeles fiolen på ett bybröllop och förtrollar gästerna. Enligt folktron spelar näcken så att den som lyssnar inte kan sluta dansa.</p></div>
    <h4>Lyssna</h4>
    <ul class="listen">
     <li data-q="Näckens polska"><span><i>Näckens polska</i></span></li>
@@ -389,14 +388,14 @@ p.sent:empty{display:none}
    </ul>
    <h4>Frågor</h4>
    <ol class="q">
-    <li><label for="s6q1">Hur skulle näckens musik låta? Beskriv med tre ord.</label><textarea id="s6q1" rows="2"></textarea></li>
+    <li><label for="s6q1">Vem har makten i bilden, och hur syns det?</label><textarea id="s6q1" rows="2"></textarea></li>
     <li><label for="s6q2">Lyssna på Mefistovalsen eller Paganinis caprice. Vad i musiken låter ”djävulskt”?</label><textarea id="s6q2" rows="2"></textarea></li>
-    <li><label for="s6q3">Vad offrar konstnären för sin konst, om näcken är en bild av konstnären?</label><textarea id="s6q3" rows="2"></textarea></li>
+    <li><label for="s6q3">Har du själv blivit ”förtrollad” av musik eller en artist? Beskriv kort.</label><textarea id="s6q3" rows="2"></textarea></li>
    </ol>
    <h4>Fördjupning</h4>
    <ul class="more">
-    <li><a href="https://artsandculture.google.com/asset/the-water-sprite-ernst-josephsson/SQGw1mkndb5HpA">Om målningen (Nationalmuseum)</a></li>
-    <li><a href="https://collection.goteborgskonstmuseum.se/en/collection/item/2076/">Josephsons andra Näcken (Göteborgs konstmuseum, eng)</a></li>
+    <li><a href="https://collection.nationalmuseum.se/sv/collection/item/18855/">Om målningen (Nationalmuseum)</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Lisztomania">Lisztomani (Wikipedia, eng)</a></li>
     <li><a href="https://sv.wikipedia.org/wiki/N%C3%A4cken">Näcken i folktron (Wikipedia)</a></li>
     <li><a href="https://en.wikipedia.org/wiki/24_Caprices_for_Solo_Violin_(Paganini)">Paganinis capricer (Wikipedia, eng)</a></li>
     <li><a href="https://en.wikipedia.org/wiki/Mephisto_Waltzes">Mefistovalserna (Wikipedia, eng)</a></li>
@@ -444,11 +443,11 @@ p.sent:empty{display:none}
  <div class="wrap">
   <div class="side"><div class="num">8</div><div><h2>Den nya tiden</h2><span class="sal">Sal 28</span></div></div>
   <div>
-   <p class="lead">Vid 1800-talets slut kunde kvinnor bli yrkesmusiker på allvar. Det syns i porträttet av en ung violinist på väg ut i världen.</p>
+   <p class="lead">Vid 1800-talets slut kunde kvinnor bli yrkeskonstnärer och yrkesmusiker på allvar, och de målade varandra som just det.</p>
    <div class="work">
-    <h3>Sigrid Lindberg, violinist</h3>
-    <p class="by">Hildegard Thorell, 1890</p>
-    <p>Lindberg stod i begrepp att börja vid konservatoriet i Paris när Thorell porträtterade henne, och hon blev sedan en efterfrågad solist i Europa.</p>
+    <h3>Konstnären Jeanna Bauck</h3>
+    <p class="by">Bertha Wegmann, 1881</p>
+    <p>Wegmann och Bauck delade ateljé i München och flyttade tillsammans till Paris 1881. Med det här porträttet av sin vän debuterade Wegmann på Parissalongen samma år och fick ett hedersomnämnande. I samma sal hänger Richard Berghs porträtt av konstnärerna Julia Beck och Eva Bonnier.</p>
    </div>
    <div class="link"><h4>Koppling till musiken</h4><p>Amanda Maier blev 1872 den första kvinnan som tog examen som musikdirektör vid konservatoriet i Stockholm. Hon skrev sin violinsonat i h-moll 1873, som 21-åring.</p></div>
    <h4>Lyssna</h4>
@@ -457,13 +456,14 @@ p.sent:empty{display:none}
    </ul>
    <h4>Frågor</h4>
    <ol class="q">
-    <li><label for="s8q1">Jämför med Courbets cellist i station 3. Nämn en skillnad i hur musikern skildras.</label><textarea id="s8q1" rows="2"></textarea></li>
-    <li><label for="s8q2">Varför tror du att Sigrid Lindberg och Amanda Maier är nästan bortglömda i dag?</label><textarea id="s8q2" rows="2"></textarea></li>
+    <li><label for="s8q1">Hur visar Wegmann att Bauck är en yrkeskvinna? Nämn en sak i bilden.</label><textarea id="s8q1" rows="2"></textarea></li>
+    <li><label for="s8q2">Varför tror du att Bertha Wegmann och Amanda Maier är mindre kända i dag än sina manliga kolleger?</label><textarea id="s8q2" rows="2"></textarea></li>
    </ol>
    <h4>Fördjupning</h4>
    <ul class="more">
-    <li><a href="https://www.nationalmuseum.se/en/om-nationalmuseum/nyheter/porträtt-av-kvinnliga-målare-till-nationalmuseums-samlingar">Om porträttet (Nationalmuseum, eng)</a></li>
-    <li><a href="https://en.wikipedia.org/wiki/Sigrid_Lindberg">Sigrid Lindberg (Wikipedia, eng)</a></li>
+    <li><a href="https://collection.nationalmuseum.se/sv/collection/item/19883/">Om porträttet (Nationalmuseum)</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Bertha_Wegmann">Bertha Wegmann (Wikipedia, eng)</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Jeanna_Bauck">Jeanna Bauck (Wikipedia, eng)</a></li>
     <li><a href="https://www.kammarmusikforbundet.se/wp-content/uploads/2019/11/Maier.pdf">Om Maiers violinsonat (Kammarmusikförbundet, pdf)</a></li>
     <li><a href="https://en.wikipedia.org/wiki/Amanda_R%C3%B6ntgen-Maier">Amanda Maier (Wikipedia, eng)</a></li>
    </ul>
